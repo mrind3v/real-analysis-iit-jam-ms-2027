@@ -11,6 +11,11 @@ export interface UnitManifestItem {
   dataFile: string;
 }
 
+export interface AlternativeApproach {
+  title: string;
+  sketch: string;
+}
+
 export interface PatternMeta {
   id: string;
   title: string;
@@ -20,6 +25,9 @@ export interface PatternMeta {
   shortcut: string;
   spotItFast: string;
   topTrap: string;
+  spotItFastPoints: string[];
+  playbookSteps: string[];
+  trapsList: string[];
   underRepresented: boolean;
   isSyllabusGap?: boolean;
 }
@@ -71,10 +79,15 @@ export interface Problem {
   options: ProblemOption[];
   answer: ProblemAnswer;
   solution: string;
+  fastSteps: string[];
+  standardSteps: string[];
+  alternativeApproaches: AlternativeApproach[];
   commonMistake: string;
+  commonMistakePoints: string[];
   spotItFast: string;
   patternShortcut: string;
   patternTrap: string;
+  patternTraps: string[];
 }
 
 export interface UnitDataset {
@@ -86,7 +99,7 @@ export interface UnitDataset {
     shortTitle: string;
     exam: string;
     syllabusChecklist: string[];
-    conventions: string;
+    conventions?: string;
     criticalGapCard?: CriticalGapCard;
     pyqErrata: string[];
     underRepresentedSummary: Array<{

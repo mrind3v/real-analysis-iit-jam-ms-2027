@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Bookmark,
+  BookOpen,
   CheckCircle2,
+  GitBranch,
   Lightbulb,
   Sparkles,
   Trash2,
@@ -12,6 +14,7 @@ import type {
   AttemptRecord,
   ErrorCategory,
   MistakeLogEntry,
+  PatternMeta,
   Problem,
 } from '../types/trainer';
 import { formatAnswerSummary, formatScore } from '../utils/grading';
@@ -31,6 +34,7 @@ interface SolutionDrawerProps {
   open: boolean;
   onClose: () => void;
   problem: Problem | null;
+  pattern: PatternMeta | null;
   attempt?: AttemptRecord;
   mistake?: MistakeLogEntry;
   isBookmarked: boolean;
@@ -48,6 +52,7 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
   open,
   onClose,
   problem,
+  pattern,
   attempt,
   mistake,
   isBookmarked,
@@ -191,24 +196,81 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
               <details open className="drawer-details">
                 <summary className="drawer-summary">
                   <Lightbulb size={16} aria-hidden="true" />
-                  <span>Fast Exam-Hall Micro-Solution</span>
+                  <span>Fast Exam-Hall Solution</span>
                 </summary>
                 <div className="drawer-details-content">
-                  <MathText text={problem.solution} as="p" />
+                  <ol className="step-list">
+                    {problem.fastSteps.map((step, i) => (
+                      <li key={i}>
+                        <MathText text={step} />
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </details>
 
-              <details open className="drawer-details">
+              <details className="drawer-details">
                 <summary className="drawer-summary">
-                  <Sparkles size={16} aria-hidden="true" />
-                  <span>Spot It Fast Cue &amp; Short-Notes Shortcut ({problem.patternId})</span>
+                  <BookOpen size={16} aria-hidden="true" />
+                  <span>Standard Detailed Solution</span>
                 </summary>
                 <div className="drawer-details-content">
-                  <div className="cue-block">
-                    <strong>Spot It Fast:</strong> <MathText text={problem.spotItFast} />
+                  <ol className="step-list">
+                    {problem.standardSteps.map((step, i) => (
+                      <li key={i}>
+                        <MathText text={step} />
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </details>
+
+              <details className="drawer-details">
+                <summary className="drawer-summary">
+                  <GitBranch size={16} aria-hidden="true" />
+                  <span>Other Approaches (Within JAM MS 2027 Syllabus)</span>
+                </summary>
+                <div className="drawer-details-content">
+                  <div className="approach-list">
+                    {problem.alternativeApproaches.map((alt, i) => (
+                      <div key={i} className="approach-card">
+                        <div className="approach-title">
+                          <MathText text={alt.title} />
+                        </div>
+                        <p className="approach-sketch">
+                          <MathText text={alt.sketch} />
+                        </p>
+                      </div>
+                    ))}
                   </div>
-                  <div className="cue-block">
-                    <strong>Shortcut / Theorem:</strong> <MathText text={problem.patternShortcut} />
+                </div>
+              </details>
+
+              <details className="drawer-details">
+                <summary className="drawer-summary">
+                  <Sparkles size={16} aria-hidden="true" />
+                  <span>Spot It Fast &amp; Pattern Playbook ({problem.patternId})</span>
+                </summary>
+                <div className="drawer-details-content">
+                  <div className="drawer-subsection">
+                    <h3 className="drawer-subtitle">How to Spot It Fast</h3>
+                    <ul className="cue-list">
+                      {(pattern?.spotItFastPoints ?? [problem.spotItFast]).map((pt, i) => (
+                        <li key={i}>
+                          <MathText text={pt} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="drawer-subsection">
+                    <h3 className="drawer-subtitle">Pattern Shortcuts &amp; Playbook</h3>
+                    <ol className="step-list">
+                      {(pattern?.playbookSteps ?? [problem.patternShortcut]).map((step, i) => (
+                        <li key={i}>
+                          <MathText text={step} />
+                        </li>
+                      ))}
+                    </ol>
                   </div>
                 </div>
               </details>
@@ -216,15 +278,30 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
               <details open className="drawer-details is-trap">
                 <summary className="drawer-summary">
                   <AlertTriangle size={16} aria-hidden="true" />
-                  <span>Common Mistake &amp; Pattern Trap</span>
+                  <span>Common Mistake &amp; Pattern Traps</span>
                 </summary>
                 <div className="drawer-details-content">
-                  <div className="cue-block">
-                    <strong>This Question:</strong> <MathText text={problem.commonMistake} />
+                  <div className="drawer-subsection">
+                    <h3 className="drawer-subtitle is-trap-label">Mistakes on This Question</h3>
+                    <ul className="trap-list">
+                      {problem.commonMistakePoints.map((pt, i) => (
+                        <li key={i}>
+                          <MathText text={pt} />
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="cue-block">
-                    <strong>Pattern-Wide Trap ({problem.patternId}):</strong>{' '}
-                    <MathText text={problem.patternTrap} />
+                  <div className="drawer-subsection">
+                    <h3 className="drawer-subtitle is-trap-label">
+                      Pattern-Wide Traps ({problem.patternId})
+                    </h3>
+                    <ul className="trap-list">
+                      {(pattern?.trapsList ?? problem.patternTraps).map((trap, i) => (
+                        <li key={i}>
+                          <MathText text={trap} />
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </details>

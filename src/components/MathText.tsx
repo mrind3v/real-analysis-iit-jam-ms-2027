@@ -24,44 +24,48 @@ function escapeHtml(raw: string): string {
 function renderMathMarkdownToHtml(input: string): string {
   if (!input) return '';
   const mathRegex = /\$\$([\s\S]*?)\$\$|\$([^$]+)\$/g;
-  let result = '';
+  const mathChunks: string[] = [];
+  let tokenized = '';
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
-  const formatProse = (segment: string) => {
-    let safe = escapeHtml(segment);
-    safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    safe = safe.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
-    safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
-    safe = safe.replaceAll('\n', '<br />');
-    return safe;
-  };
-
+  // Replace math spans with safe tokens so **bold** / *italic* spanning math still formats cleanly.
   while ((match = mathRegex.exec(input)) !== null) {
     if (match.index > lastIndex) {
-      result += formatProse(input.slice(lastIndex, match.index));
+      tokenized += escapeHtml(input.slice(lastIndex, match.index));
     }
     const isDisplay = match[1] !== undefined;
     const expr = isDisplay ? match[1] : match[2];
+    const token = `\uE000M${mathChunks.length}\uE001`;
     try {
       const html = katex.renderToString(expr, {
         displayMode: isDisplay,
         throwOnError: false,
         strict: 'ignore',
       });
-      result += isDisplay
-        ? `<span class="math-display-wrap">${html}</span>`
-        : `<span class="math-inline-wrap">${html}</span>`;
+      mathChunks.push(
+        isDisplay
+          ? `<span class="math-display-wrap">${html}</span>`
+          : `<span class="math-inline-wrap">${html}</span>`
+      );
     } catch {
-      result += `<code>${escapeHtml(expr)}</code>`;
+      mathChunks.push(`<code>${escapeHtml(expr)}</code>`);
     }
+    tokenized += token;
     lastIndex = mathRegex.lastIndex;
   }
 
   if (lastIndex < input.length) {
-    result += formatProse(input.slice(lastIndex));
+    tokenized += escapeHtml(input.slice(lastIndex));
   }
-  return result;
+
+  // Format lightweight markdown on already HTML-escaped prose + inert math tokens.
+  tokenized = tokenized.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+  tokenized = tokenized.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
+  tokenized = tokenized.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  tokenized = tokenized.replaceAll('\n', '<br />');
+
+  return tokenized.replace(/\uE000M(\d+)\uE001/g, (_, idx) => mathChunks[Number(idx)] ?? '');
 }
 
 export const MathText: React.FC<MathTextProps> = ({ text, className, as = 'span' }) => {

@@ -242,7 +242,14 @@ export const MistakeLogView: React.FC<MistakeLogViewProps> = ({
 
                 {prob && (
                   <div className="mistake-trap-ref">
-                    <strong>Trap Reference:</strong> <MathText text={prob.commonMistake} />
+                    <div className="result-section-label is-trap-label">Common Mistakes to Avoid</div>
+                    <ul className="trap-list">
+                      {prob.commonMistakePoints.map((pt, i) => (
+                        <li key={i}>
+                          <MathText text={pt} />
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
 

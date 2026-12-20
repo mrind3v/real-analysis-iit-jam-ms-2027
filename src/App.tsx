@@ -231,6 +231,9 @@ export function App() {
   const drawerProblem = drawerProblemId
     ? dataset.problems.find((p) => p.id === drawerProblemId) ?? null
     : null;
+  const drawerPattern = drawerProblem
+    ? dataset.patterns.find((pat) => pat.id === drawerProblem.patternId) ?? null
+    : null;
 
   return (
     <div className="app-shell">
@@ -329,6 +332,7 @@ export function App() {
         open={drawerProblemId !== null}
         onClose={() => setDrawerProblemId(null)}
         problem={drawerProblem}
+        pattern={drawerPattern}
         attempt={drawerProblem ? progress.attempts[drawerProblem.id] : undefined}
         mistake={drawerProblem ? progress.mistakes[drawerProblem.id] : undefined}
         isBookmarked={drawerProblem ? progress.bookmarks.includes(drawerProblem.id) : false}

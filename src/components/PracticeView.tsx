@@ -567,10 +567,36 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     )}
                   </div>
                   <div className="result-quick">
-                    <MathText text={activeProblem.solution} as="p" />
-                    <p className="result-mistake">
-                      <strong>Common Mistake:</strong> <MathText text={activeProblem.commonMistake} />
-                    </p>
+                    <div className="result-section">
+                      <div className="result-section-label">Fast Exam-Hall Solution</div>
+                      <ol className="step-list">
+                        {activeProblem.fastSteps.map((step, i) => (
+                          <li key={i}>
+                            <MathText text={step} />
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                    <div className="result-section is-mistake-section">
+                      <div className="result-section-label is-trap-label">Common Mistakes to Avoid</div>
+                      <ul className="trap-list">
+                        {activeProblem.commonMistakePoints.map((pt, i) => (
+                          <li key={i}>
+                            <MathText text={pt} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="result-quick-actions">
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => onOpenDrawer(activeProblem.id)}
+                      >
+                        <BookOpen size={14} aria-hidden="true" />
+                        <span>Open Standard Solution &amp; Other Approaches</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}

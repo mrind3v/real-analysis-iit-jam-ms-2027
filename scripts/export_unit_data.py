@@ -11,11 +11,17 @@ DATA_DIR = os.path.join(REPO_ROOT, "src", "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 
 sys.path.insert(0, SCRATCH)
+sys.path.insert(0, os.path.join(SCRATCH, "enrich"))
 from batch1 import BATCH_1
 from batch2 import BATCH_2
 from batch3 import BATCH_3
+from patterns_rich import PATTERNS_RICH
+from enrich_q01_q34 import ENRICH_1
+from enrich_q35_q68 import ENRICH_2
+from enrich_q69_q100 import ENRICH_3
 
 ALL_Q = BATCH_1 + BATCH_2 + BATCH_3
+ALL_ENRICH = {**ENRICH_1, **ENRICH_2, **ENRICH_3}
 
 # Exact NAT notes + tolerances from build_deliverables.py
 NAT_SPECS = {
@@ -253,7 +259,13 @@ PATTERNS = [
     },
 ]
 
-pat_map = {p["id"]: p for p in PATTERNS}
+pat_map = {}
+for p in PATTERNS:
+    rich = PATTERNS_RICH[p["id"]]
+    p["spotItFastPoints"] = rich["spotItFastPoints"]
+    p["playbookSteps"] = rich["playbookSteps"]
+    p["trapsList"] = rich["trapsList"]
+    pat_map[p["id"]] = p
 
 def parse_time_min(label: str) -> float:
     m = re.search(r"([0-9.]+)", label)
@@ -292,6 +304,15 @@ for q in ALL_Q:
     else:
         raise ValueError(f"Unknown format: {fmt}")
 
+    enrich = ALL_ENRICH[q["num"]]
+    fast_steps = enrich["fastSteps"]
+    standard_steps = enrich["standardSteps"]
+    alt_approaches = enrich["alternativeApproaches"]
+    mistake_points = enrich["commonMistakePoints"]
+
+    def strip_md_bold(s: str) -> str:
+        return s.replace("**", "")
+
     problems.append({
         "id": f"SS-Q{q['num']:03d}",
         "num": q["num"],
@@ -307,11 +328,16 @@ for q in ALL_Q:
         "stem": q["stem"],
         "options": [parse_option(o) for o in q["options"]],
         "answer": ans,
-        "solution": q["solution"],
-        "commonMistake": q["mistake"],
+        "solution": " ".join(strip_md_bold(s) for s in fast_steps),
+        "fastSteps": fast_steps,
+        "standardSteps": standard_steps,
+        "alternativeApproaches": alt_approaches,
+        "commonMistake": " ".join(strip_md_bold(s) for s in mistake_points),
+        "commonMistakePoints": mistake_points,
         "spotItFast": pm["spotItFast"],
         "patternShortcut": pm["shortcut"],
         "patternTrap": pm["topTrap"],
+        "patternTraps": pm["trapsList"],
     })
 
 dataset = {
@@ -334,7 +360,6 @@ dataset = {
             "Absolute convergence of series; Leibnitz's test for alternating series; Conditional convergence",
             "Convergence of power series and radius of convergence",
         ],
-        "conventions": r"$\mathbb{N}=\{1,2,3,\dots\}$; sequences written $\{x_n\}$ or $\{a_n\}$ for $n\ge 1$ unless stated otherwise; $[y]$ denotes the Greatest Integer Function (GIF, $\lfloor y\rfloor$); $\lceil y\rceil$ denotes the Least Integer Function (LIF); $\ln$ denotes natural logarithm ($\log_e$); $\limsup/\liminf$ (also $\overline{\lim}/\underline{\lim}$); SOPS denotes the sequence of partial sums $S_n=\sum_{k=1}^{n} x_k$.",
         "criticalGapCard": {
             "title": "Cauchy's Condensation Test (Absent from Short Notes v2)",
             "summary": "Explicitly named in the official JAM 2027 MS syllabus, has 0 explicit PYQs in 2006–2025, and is absent from seq-series-short-notes-v2.tex.",
