@@ -1,13 +1,13 @@
 # IIT JAM MS 2027 — Real Analysis Exam Trainer
 
-Interactive practice and timed-mock web application built around the verified **Sequence and Series of Real Numbers** problem set (100 PYQ-style problems, 18 patterns, 2,062 KaTeX expressions) for **IIT JAM Mathematical Statistics (MS) 2027**.
+Interactive practice and timed-mock web application built around the verified **Sequence and Series of Real Numbers** problem set (100 PYQ-style problems, 18 patterns, 8,311 KaTeX expressions) for **IIT JAM Mathematical Statistics (MS) 2027**.
 
 - **Live App (GitHub Pages):** https://mrind3v.github.io/real-analysis-iit-jam-ms-2027/
 - **Repository:** https://github.com/mrind3v/real-analysis-iit-jam-ms-2027
 
 ## Features
 
-- **KaTeX Math Rendering** for all question stems, options, micro-solutions, shortcuts, traps, and audit tables (zero parse errors verified programmatically).
+- **KaTeX Math Rendering** for all question stems, options, multi-line solutions, alternative approaches, traps, and Pattern Audit cards (8,311 expressions verified with zero parse errors).
 - **Full Exam Format Support**
   - **MCQ (47)** — single-select radios with JAM-style negative marking toggle (`-1/3` for 1-mark, `-2/3` for 2-mark).
   - **MSQ (23)** — multi-select checkboxes with strict exact-set grading (zero partial credit, zero negative marking).
@@ -15,7 +15,8 @@ Interactive practice and timed-mock web application built around the verified **
 - **Practice Filters & Palette** — filter by Pattern (`P01`–`P18`), Format, Difficulty (`Core`, `Exam-Standard`, `Trap-Heavy`), `Hybrid/Twist` only, Status (`Unattempted`, `Correct`, `Incorrect`, `Bookmarked`, `In Mistake Log`), and keyword search.
 - **Timed Mock Exam Mode** — presets (`JAM 20-Q Mini-Mock`, `Trap-Heavy Sprint`, `Under-Rep & Gap Drill`, `Full 100-Q Marathon`), custom mock builder, pause/resume countdown clock, Mark for Review flags, deferred grading, post-mock score report (with & without negative marking), and 1-click **Log All Mistakes**.
 - **Analytics & Weak-Pattern Queue** — format breakdown, 18-pattern accuracy bars, and automatic Weak-Pattern Queue (prioritizing missed patterns and the **Cauchy's Condensation Test** syllabus gap) with 1-click targeted drill.
-- **Revision Drawer & Persistent Mistake Log** — slide-over native `<dialog>` drawer with expandable micro-solution, **Spot It Fast** cue, shortcut, common mistake warning, error-category tagging, `localStorage` persistence, and **CSV / JSON export + JSON import**.
+- **Revision Drawer & Persistent Mistake Log** — slide-over native `<dialog>` drawer with multi-line **Fast Exam-Hall Solution**, full **Standard Detailed Solution**, **Other Approaches (Within JAM MS 2027 Syllabus)**, **Spot It Fast & Pattern Playbook**, multi-line **Common Mistake & Pattern Traps**, error-category tagging, `localStorage` persistence, and **CSV / JSON export + JSON import**.
+- **Card-Based Pattern Audit Tab** — Cauchy's Condensation Test gap card, **Under-Represented & High-Risk Syllabus Areas** summary, and 18 spacious `P01`–`P18` playbook cards with search, risk filters, quick-jump pills, and 1-click drill buttons.
 - **Responsive Light/Dark UI** — works cleanly on desktop, tablet, and mobile.
 
 ## Local Development

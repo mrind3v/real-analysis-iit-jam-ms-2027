@@ -110,6 +110,42 @@ export const AuditView: React.FC<AuditViewProps> = ({ dataset, onPracticePattern
         </section>
       )}
 
+      {unit.underRepresentedSummary && unit.underRepresentedSummary.length > 0 && (
+        <section className="card" aria-labelledby="risk-summary-heading">
+          <div className="section-head-row">
+            <div>
+              <h2 id="risk-summary-heading">Under-Represented &amp; High-Risk Syllabus Areas</h2>
+              <p className="muted small-text">
+                Syllabus topics with low historical PYQ counts or rising recent frequency — prioritized in this set.
+              </p>
+            </div>
+          </div>
+          <div className="risk-grid">
+            {unit.underRepresentedSummary.map((item, idx) => (
+              <article key={`${item.patternId}-${idx}`} className="risk-card">
+                <div className="risk-card-head">
+                  <span className="pill pill-pattern">{item.patternId}</span>
+                  <span className="pill pill-gap">{item.pyqCount}</span>
+                </div>
+                <h3 className="risk-card-title"><MathText text={item.area} /></h3>
+                <p className="risk-card-reason"><MathText text={item.riskReason} /></p>
+                <div className="risk-card-foot">
+                  <span className="small-text muted">Drilled in {item.drilledIn}</span>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => onPracticePattern(item.patternId)}
+                  >
+                    <Play size={13} aria-hidden="true" />
+                    <span>Practice {item.patternId}</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="card" aria-labelledby="audit-matrix-heading">
         <div className="section-head-row">
           <div>

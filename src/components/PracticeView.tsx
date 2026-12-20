@@ -102,7 +102,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       if (filters.status === 'mistakes' && !mistakes[p.id]) return false;
 
       if (qLower) {
-        const hay = `${p.id} q${p.num} ${p.patternId} ${p.stem} ${p.solution} ${p.spotItFast}`.toLowerCase();
+        const altText = p.alternativeApproaches.map((a) => `${a.title} ${a.sketch}`).join(' ');
+        const hay = `${p.id} q${p.num} ${p.patternId} ${p.stem} ${p.solution} ${p.standardSteps.join(' ')} ${altText} ${p.spotItFast}`.toLowerCase();
         if (!hay.includes(qLower)) return false;
       }
       return true;

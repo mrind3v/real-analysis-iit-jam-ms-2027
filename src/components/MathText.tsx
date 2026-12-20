@@ -60,6 +60,7 @@ function renderMathMarkdownToHtml(input: string): string {
   }
 
   // Format lightweight markdown on already HTML-escaped prose + inert math tokens.
+  tokenized = tokenized.replace(/(?<!-)--(?!-)/g, '–');
   tokenized = tokenized.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
   tokenized = tokenized.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
   tokenized = tokenized.replace(/`([^`\n]+)`/g, '<code>$1</code>');

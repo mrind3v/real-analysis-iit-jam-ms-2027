@@ -1252,6 +1252,48 @@ code {
 .is-trap-inline { color: var(--bad); }
 .trap-text { color: var(--bad); }
 
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.8rem;
+}
+.risk-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.risk-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.risk-card-title {
+  font-size: 0.96rem;
+  margin: 0;
+  line-height: 1.35;
+}
+.risk-card-reason {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  flex: 1;
+}
+.risk-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+}
+
 .audit-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1300,7 +1342,7 @@ code {
 }
 
 .audit-card {
-  scroll-margin-top: 120px;
+  scroll-margin-top: 176px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface-alt);

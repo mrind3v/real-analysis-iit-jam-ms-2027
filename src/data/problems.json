@@ -55,7 +55,7 @@
       {
         "area": "Cauchy in Incomplete Sets & Gap Traps",
         "pyqCount": "4 total",
-        "riskReason": "(0,1), Q, n|x_{n+1}-x_n| -> 0 vs sum |x_{n+1}-x_n| < inf",
+        "riskReason": "$(0,1)$, $\\mathbb{Q}$, $n|x_{n+1}-x_n| \\to 0$ vs $\\sum |x_{n+1}-x_n| < \\infty$",
         "drilledIn": "P04 (Q17–Q22)",
         "patternId": "P04"
       },
@@ -69,14 +69,14 @@
       {
         "area": "Leibniz Non-Monotone & log-Taylor Threshold",
         "pyqCount": "0 non-monotone",
-        "riskReason": "Hidden (-1)^n in trig; p = 1/2 threshold in ln(1 + (-1)^n / n^p)",
+        "riskReason": "Hidden $(-1)^n$ in trig; $p = 1/2$ threshold in $\\ln\\!\\left(1 + \\frac{(-1)^n}{n^p}\\right)$",
         "drilledIn": "P15 (Q80–Q85)",
         "patternId": "P15"
       },
       {
         "area": "Power Series: Gapped, Piecewise & Endpoints",
         "pyqCount": "4 (recent surge)",
-        "riskReason": "Rising trend (2021, 2022, 2024, 2025): (x-a)^{2n}, x^{n^2}, limsup |c_n|^{1/n}",
+        "riskReason": "Rising trend (2021, 2022, 2024, 2025): $(x-a)^{2n}$, $x^{n^2}$, $\\limsup |c_n|^{1/n}$",
         "drilledIn": "P17 (Q91–Q96)",
         "patternId": "P17"
       }
@@ -467,7 +467,7 @@
         "**Verify non-increasing first:** Confirm $a_n \\ge 0$ and $a_{n+1} \\le a_n$ for all $n \\ge N$ (check $f'(x) \\le 0$ if helpful).",
         "**Cauchy Condensation Test:** Replace $n \\mapsto 2^k$ and multiply by $2^k$. $\\sum a_n$ converges $\\iff \\sum 2^k a_{2^k}$ converges.",
         "**Integral Test:** With $u = \\ln x$, $du = dx/x$, evaluate $\\int_N^\\infty f(x)\\,dx$. Use $f(N) + \\int_N^\\infty f(x)\\,dx$ for the upper bound and $\\int_N^\\infty f(x)\\,dx$ for the lower bound.",
-        "**Know the Bertrand hierarchy:** $\\sum \\frac{1}{n^p}$ ($p>1$), $\\sum \\frac{1}{n(\\ln n)^p}$ ($p>1$), $\\sum \\frac{1}{n\\ln n(\\ln\\ln n)^p}$ ($p>1$), and $\\sum \\frac{\\ln n}{n^p}$ ($p>1$)."
+        "**Know the log-scale $p$-series hierarchy:** $\\sum \\frac{1}{n^p}$ ($p>1$), $\\sum \\frac{1}{n(\\ln n)^p}$ ($p>1$), $\\sum \\frac{1}{n\\ln n(\\ln\\ln n)^p}$ ($p>1$), and $\\sum \\frac{\\ln n}{n^p}$ ($p>1$)."
       ],
       "trapsList": [
         "**Omitting monotonicity in Condensation Test:** Removing powers of $2$ from the harmonic series makes $\\sum 2^k a_{2^k} = 0$, yet $\\sum a_n$ still diverges!",
@@ -565,7 +565,7 @@
       "archetype": "Power Series: Exact Sums (Diff/Int & Maclaurin)",
       "verifiedPyqs": "Q38(18), Q53(21), Q65(23)",
       "notesRef": "§5 (Expansions), §10 (Term-by-term int)",
-      "shortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + Abel at endpoints.",
+      "shortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + endpoint convergence check.",
       "spotItFast": "$\\sum \\frac{x^n}{n(n+1)}$, $\\sum n^2 x^n$, $\\sum \\frac{(-1)^{k-1}}{k} x^k$, or $\\sum \\frac{(-1)^n x^{2n+1}}{2n+1}$.",
       "topTrap": "Checking endpoint validity ($x=1$ vs $x=-1$); dropping the $+1$ or extra $x$ factor after integrating/differentiating.",
       "underRepresented": false,
@@ -713,7 +713,8 @@
         "**Case $n = 1$:** $\\frac{1+3}{1+1} = 2$, which is an exact integer. Hence $a_1 = [2] = 2$ and $b_1 = 2 - 2 = 0$.",
         "**Case $n \\ge 2$:** We have $n+1 \\ge 3$, so $0 < \\frac{2}{n+1} \\le \\frac{2}{3}$, which implies $\\frac{1}{3} \\le 1 - \\frac{2}{n+1} < 1$.",
         "Rewrite $\\frac{n^2+3n}{n+1} = (n+1) + \\left(1 - \\frac{2}{n+1}\\right)$. Because $n+1$ is an integer and the remainder lies in $[0,1)$, the GIF gives $a_n = n+1$ and $b_n = 1 - \\frac{2}{n+1}$ for all $n \\ge 2$.",
-        "**Evaluate options:** (A) $a_n = n+1 \\ge 2$ for all $n \\ge 1$ and $a_n \\to \\infty$ (**TRUE**). (B) $\\lim_{n\\to\\infty} b_n = \\lim(1 - \\frac{2}{n+1}) = 1$ (**TRUE**). (C) $b_1 = 0 \\le b_n < 1$ and $b_n \\to 1$, so $\\inf b_n = 0$ and $\\sup b_n = 1$ (**TRUE**). (D) Since $1 - \\frac{2}{n+1}$ is strictly increasing for $n\\ge 2$, the range $\\{0, \\frac{1}{3}, \\frac{1}{2}, \\frac{3}{5}, \\dots\\}$ is countably infinite (**FALSE**)."
+        "**Evaluate (A) and (B):** (A) $a_n = n+1 \\ge 2$ for all $n \\ge 1$ and $a_n \\to \\infty$ (**TRUE**). (B) $\\lim_{n\\to\\infty} b_n = \\lim\\left(1 - \\frac{2}{n+1}\\right) = 1$ (**TRUE**).",
+        "**Evaluate (C) and (D):** (C) $b_1 = 0 \\le b_n < 1$ and $b_n \\to 1$, so $\\inf b_n = 0$ and $\\sup b_n = 1$ (**TRUE**). (D) Since $1 - \\frac{2}{n+1}$ strictly increases for $n\\ge 2$, the range $\\{0, \\frac{1}{3}, \\frac{1}{2}, \\frac{3}{5}, \\dots\\}$ is infinite (**FALSE**)."
       ],
       "alternativeApproaches": [
         {
@@ -1118,9 +1119,11 @@
       ],
       "standardSteps": [
         "**Option (A):** Take $x_n = \\frac{1}{n+1}$. Every term satisfies $0 < x_n < 1$, so $x_n \\in (0,1)$, yet every subsequence converges to $0$, which is NOT in $(0,1)$. Bolzano--Weierstrass guarantees a limit in the closed interval $[0,1]$, so **(A) is FALSE**.",
-        "**Option (B):** Because $\\pi$ is irrational, $\\{n \\bmod 2\\pi : n \\in \\mathbb{N}\\}$ is dense in $[0, 2\\pi)$, so by continuity of $\\cos$, the limit points of $\\{\\cos n\\}$ are the entire interval $[-1,1]$. Thus $\\limsup \\cos n = 1$ and $\\liminf \\cos n = -1$. Since $n/\\pi$ is never an integer for $n \\ge 1$, $\\cos n$ never equals $1$ or $-1$. **(B) is TRUE**.",
+        "**Option (B) — density:** Because $\\pi$ is irrational, $\\{n \\bmod 2\\pi : n \\in \\mathbb{N}\\}$ is dense in $[0, 2\\pi)$, so by continuity of $\\cos$, the limit points of $\\{\\cos n\\}$ are the entire interval $[-1,1]$.",
+        "**Option (B) — attainment:** Thus $\\limsup \\cos n = 1$ and $\\liminf \\cos n = -1$. Since $n/\\pi$ is never an integer for $n \\ge 1$, $\\cos n$ never equals $1$ or $-1$. **(B) is TRUE**.",
         "**Option (C):** If $\\limsup x_n = \\liminf x_n = L \\in \\mathbb{R}$, then for every $\\varepsilon > 0$ only finitely many terms satisfy $x_n \\ge L + \\varepsilon$ and only finitely many satisfy $x_n \\le L - \\varepsilon$, so $|x_n - L| < \\varepsilon$ for all large $n$. **(C) is TRUE**.",
-        "**Option (D):** Since $\\alpha$ is a finite limit point, every neighborhood $(\\alpha - 1/k, \\alpha + 1/k)$ contains terms of arbitrarily large index, yielding a subsequence $\\to \\alpha$. Since $\\{x_n\\}$ is unbounded above, we can pick $n_1 < n_2 < \\dots$ with $x_{n_k} > k$, yielding a subsequence $\\to +\\infty$. **(D) is TRUE**."
+        "**Option (D) — finite limit point:** Since $\\alpha$ is a finite limit point, every neighborhood $(\\alpha - 1/k, \\alpha + 1/k)$ contains terms of arbitrarily large index, yielding a subsequence $\\to \\alpha$.",
+        "**Option (D) — unboundedness:** Since $\\{x_n\\}$ is unbounded above, we can pick $n_1 < n_2 < \\dots$ with $x_{n_k} > k$, yielding a subsequence $\\to +\\infty$. **(D) is TRUE**."
       ],
       "alternativeApproaches": [
         {
@@ -1189,7 +1192,8 @@
         "Answer: **(A), (B), (C)**."
       ],
       "standardSteps": [
-        "**Option (A):** For any $\\varepsilon > 0$ and all sufficiently large $n$, $x_n < \\limsup x_n + \\varepsilon$ and $y_n < \\limsup y_n + \\varepsilon$. Adding gives $x_n + y_n < \\limsup x_n + \\limsup y_n + 2\\varepsilon$. Taking $\\limsup$ and letting $\\varepsilon \\to 0^+$ yields $\\limsup(x_n+y_n) \\le \\limsup x_n + \\limsup y_n$. **(TRUE)**",
+        "**Option (A) — setup:** For any $\\varepsilon > 0$ and all sufficiently large $n$, $x_n < \\limsup x_n + \\varepsilon$ and $y_n < \\limsup y_n + \\varepsilon$.",
+        "**Option (A) — bound:** Adding gives $x_n + y_n < \\limsup x_n + \\limsup y_n + 2\\varepsilon$. Taking $\\limsup$ and letting $\\varepsilon \\to 0^+$ yields $\\limsup(x_n+y_n) \\le \\limsup x_n + \\limsup y_n$. **(TRUE)**",
         "**Option (B):** Apply the exact same tail inequality from below (or apply (A) to $-x_n, -y_n$ using $\\liminf z_n = -\\limsup(-z_n)$) to get $\\liminf(x_n+y_n) \\ge \\liminf x_n + \\liminf y_n$. **(TRUE)**",
         "**Option (C):** From (A), $\\limsup(x_n+y_n) \\le L + \\limsup y_n$. Conversely, write $y_n = (x_n+y_n) + (-x_n)$; applying (A) gives $\\limsup y_n \\le \\limsup(x_n+y_n) + (-L)$, i.e., $\\limsup(x_n+y_n) \\ge L + \\limsup y_n$. Combining both forces equality. **(TRUE)**",
         "**Option (D):** Test $x_n = (-1)^n$ and $y_n = (-1)^{n+1}$. Both are bounded with $\\limsup x_n = \\limsup y_n = 1$, so RHS $= 1 \\cdot 1 = 1$. However $x_n y_n = -1$ identically, so LHS $= -1 \\ne 1$. **(FALSE)**"
@@ -1470,7 +1474,8 @@
       ],
       "standardSteps": [
         "**Check (A):** Let $p_n = u_n + v_n \\to p$ and $q_n = u_n - v_n \\to q$ (both finite). Then $u_n = \\frac{p_n + q_n}{2} \\to \\frac{p+q}{2}$ and $v_n = \\frac{p_n - q_n}{2} \\to \\frac{p-q}{2}$ by algebra of limits. **(TRUE)**",
-        "**Check (B):** For any real numbers $u, v$, we have the exact identities $\\max(u,v) = \\frac{u+v+|u-v|}{2}$ and $\\min(u,v) = \\frac{u+v-|u-v|}{2}$. Since $u_n \\to u$ and $v_n \\to v$, we have $u_n - v_n \\to u - v$, hence $|u_n - v_n| \\to |u - v|$. By algebra of limits, $\\max(u_n,v_n) \\to \\max(u,v)$ and $\\min(u_n,v_n) \\to \\min(u,v)$. **(TRUE)**",
+        "**Check (B) — identities:** For any real numbers $u, v$, we have $\\max(u,v) = \\frac{u+v+|u-v|}{2}$ and $\\min(u,v) = \\frac{u+v-|u-v|}{2}$.",
+        "**Check (B) — limit:** Since $u_n - v_n \\to u - v$, continuity gives $|u_n - v_n| \\to |u - v|$. By algebra of limits, $\\max(u_n,v_n) \\to \\max(u,v)$ and $\\min(u_n,v_n) \\to \\min(u,v)$. **(TRUE)**",
         "**Check (C):** Counterexample $u_n = 2(-1)^n$. Here $u_n^2 = 4$ converges to $4$, but $u_n$ oscillates between $-2$ and $2$. **(FALSE)**",
         "**Check (D):** Counterexample $u_n = 0$ and $v_n = \\frac{1}{n}$. Clearly $u_n < v_n$ for every $n \\ge 1$ and both converge, yet $\\lim u_n = 0 = \\lim v_n$ (limits preserve only weak inequality $\\le$). **(FALSE)**"
       ],
@@ -1618,9 +1623,10 @@
           "sketch": "For large $n$, $a_n$ lies inside $(l-\\varepsilon, l+\\varepsilon)$, while $b_n$ lies anywhere in $(-\\infty, l]$. So $\\max(a_n,b_n)$ can never drop below $a_n$ or rise above $l+\\varepsilon$, whereas $\\min(a_n,b_n)$ can wander arbitrarily low."
         }
       ],
-      "commonMistake": "Swapping $\\max$ and $\\min$: The condition $b_n \\le l$ gives an *upper* cap that traps $\\max(a_n, b_n)$ against $a_n$; it does NOT stop $\\min(a_n, b_n)$ from oscillating below $l$.",
+      "commonMistake": "Swapping $\\max$ and $\\min$: The condition $b_n \\le l$ gives an *upper* cap that traps $\\max(a_n, b_n)$ against $a_n$; it does NOT stop $\\min(a_n, b_n)$ from oscillating below $l$. Assuming $\\{b_n\\}$ must converge: $b_n$ can oscillate wildly below $l$ (e.g., $b_n = l - 1 - (-1)^n$) while $\\max(a_n, b_n)$ still converges to $l$.",
       "commonMistakePoints": [
-        "**Swapping $\\max$ and $\\min$:** The condition $b_n \\le l$ gives an *upper* cap that traps $\\max(a_n, b_n)$ against $a_n$; it does NOT stop $\\min(a_n, b_n)$ from oscillating below $l$."
+        "**Swapping $\\max$ and $\\min$:** The condition $b_n \\le l$ gives an *upper* cap that traps $\\max(a_n, b_n)$ against $a_n$; it does NOT stop $\\min(a_n, b_n)$ from oscillating below $l$.",
+        "**Assuming $\\{b_n\\}$ must converge:** $b_n$ can oscillate wildly below $l$ (e.g., $b_n = l - 1 - (-1)^n$) while $\\max(a_n, b_n)$ still converges to $l$."
       ],
       "spotItFast": "$a_n + b_n$, $a_n/b_n$, $\\max/\\min$, $f(x_n)$, or $|x_n|$ with positivity hypothesis.",
       "patternShortcut": "$\\max(a,b) = \\frac{a+b+|a-b|}{2}$; $u_n \\pm v_n$ trick; continuous $g$ preserves limits.",
@@ -1887,7 +1893,8 @@
         "**(D) FALSE:** Counterexample $x_n = (-1)^n$. Answer: **(A), (C)**."
       ],
       "standardSteps": [
-        "**Check (A):** Iterating $|x_{k+1}-x_k| \\le \\frac{4}{5}|x_k - x_{k-1}|$ gives $|x_{k+1}-x_k| \\le \\left(\\frac{4}{5}\\right)^{k-1}|x_2 - x_1|$. By the triangle inequality, for $m > n$: $|x_m - x_n| \\le \\sum_{k=n}^{m-1} \\left(\\frac{4}{5}\\right)^{k-1}|x_2-x_1| < \\frac{(4/5)^{n-1}}{1 - 4/5}|x_2-x_1| = 5\\left(\\frac{4}{5}\\right)^{n-1}|x_2-x_1| \\to 0$. So $\\{x_n\\}$ is Cauchy. **(TRUE)**",
+        "**Check (A) — geometric step decay:** Iterating $|x_{k+1}-x_k| \\le \\frac{4}{5}|x_k - x_{k-1}|$ gives $|x_{k+1}-x_k| \\le \\left(\\frac{4}{5}\\right)^{k-1}|x_2 - x_1|$.",
+        "**Check (A) — triangle inequality:** For $m > n$, $|x_m - x_n| \\le \\sum_{k=n}^{m-1}\\left(\\frac{4}{5}\\right)^{k-1}|x_2-x_1| < 5\\left(\\frac{4}{5}\\right)^{n-1}|x_2-x_1| \\to 0$. Thus $\\{x_n\\}$ is Cauchy. **(TRUE)**",
         "**Check (B):** Let $x_n = 1 + \\frac{1}{2} + \\dots + \\frac{1}{n}$. Then $|x_{n+2}-x_{n+1}| = \\frac{1}{n+2} < \\frac{1}{n+1} = |x_{n+1}-x_n|$ for all $n \\ge 1$, yet $\\{x_n\\}$ diverges to $+\\infty$ and is not Cauchy. **(FALSE)**",
         "**Check (C):** Let $S_N = \\sum_{k=1}^N |x_{k+1}-x_k|$. Since $\\sum |x_{k+1}-x_k|$ converges, $\\{S_N\\}$ is Cauchy. By triangle inequality, for $m > n$, $|x_m - x_n| \\le \\sum_{k=n}^{m-1}|x_{k+1}-x_k| = |S_{m-1} - S_{n-1}| \\to 0$, so $\\{x_n\\}$ is Cauchy. **(TRUE)**",
         "**Check (D):** Let $x_n = (-1)^n$. Then $|x_n| = 1$ (constant, hence Cauchy), yet $|x_{n+1} - x_n| = 2$ forever (not Cauchy). **(FALSE)**"
@@ -2102,9 +2109,10 @@
           "sketch": "$|y_m - y_n| \\le |y_m - x_m| + |x_m - x_n| + |x_n - y_n| < \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} + \\frac{\\varepsilon}{3} = \\varepsilon$ for all large $m,n$."
         }
       ],
-      "commonMistake": "Confusing convergence with summability: You do NOT need $\\sum \\frac{\\ln(n+1)}{n} < \\infty$ — only $\\frac{\\ln(n+1)}{n} \\to 0$ is required for $\\{y_n\\}$ to inherit the limit of $\\{x_n\\}$.",
+      "commonMistake": "Confusing convergence with summability: You do NOT need $\\sum \\frac{\\ln(n+1)}{n} < \\infty$ — only $\\frac{\\ln(n+1)}{n} \\to 0$ is required for $\\{y_n\\}$ to inherit the limit of $\\{x_n\\}$. Misjudging $\\ln(n+1)/n$ growth: Even though $\\ln(n+1) \\to \\infty$, any positive power $n$ dominates $\\ln(n+1)$, so $\\lim_{n\\to\\infty} \\frac{\\ln(n+1)}{n} = 0$.",
       "commonMistakePoints": [
-        "**Confusing convergence with summability:** You do NOT need $\\sum \\frac{\\ln(n+1)}{n} < \\infty$ — only $\\frac{\\ln(n+1)}{n} \\to 0$ is required for $\\{y_n\\}$ to inherit the limit of $\\{x_n\\}$."
+        "**Confusing convergence with summability:** You do NOT need $\\sum \\frac{\\ln(n+1)}{n} < \\infty$ — only $\\frac{\\ln(n+1)}{n} \\to 0$ is required for $\\{y_n\\}$ to inherit the limit of $\\{x_n\\}$.",
+        "**Misjudging $\\ln(n+1)/n$ growth:** Even though $\\ln(n+1) \\to \\infty$, any positive power $n$ dominates $\\ln(n+1)$, so $\\lim_{n\\to\\infty} \\frac{\\ln(n+1)}{n} = 0$."
       ],
       "spotItFast": "$|x_{n+2}-x_{n+1}| \\le c|x_{n+1}-x_n|$, $|x_m-x_n|$, or incomplete sets $(0,1), \\mathbb{Q}$.",
       "patternShortcut": "Contractive $c < 1 \\Rightarrow$ Cauchy $\\iff$ conv in $\\mathbb{R}$; $\\sum |x_{n+1}-x_n| < \\infty \\Rightarrow$ Cauchy.",
@@ -2732,7 +2740,8 @@
         "Compute consecutive differences: $x_{n+1} - x_n = [2(n+1) + (-1)^{n+1}] - [2n + (-1)^n] = 2 - 2(-1)^n$, which equals $4$ for odd $n$ and $0$ for even $n$. So $\\lim(x_{n+1}-x_n)$ does NOT exist.",
         "**Prove (II) via squeeze (completely elementary):** For any $\\varepsilon > 0$, there exists $N$ such that $(2-\\varepsilon)k < x_k < (2+\\varepsilon)k$ for all $k > N$.",
         "Summing from $k = N+1$ to $n$ and using $\\sum_{k=1}^n k = \\frac{n(n+1)}{2}$ gives $\\frac{S_n}{n^2} = \\frac{S_N}{n^2} + \\frac{1}{n^2}\\sum_{k=N+1}^n x_k$.",
-        "The finite term $\\frac{S_N}{n^2} \\to 0$, and the remaining sum is squeezed between $(2-\\varepsilon)\\frac{n(n+1)}{2n^2} + o(1)$ and $(2+\\varepsilon)\\frac{n(n+1)}{2n^2} + o(1)$, which approach $1 - \\frac{\\varepsilon}{2}$ and $1 + \\frac{\\varepsilon}{2}$. Since $\\varepsilon > 0$ is arbitrary, $\\lim_{n\\to\\infty} \\frac{S_n}{n^2} = 1$.",
+        "The finite term $\\frac{S_N}{n^2} \\to 0$, and the remaining sum lies between $(2-\\varepsilon)\\frac{n(n+1)}{2n^2} + o(1)$ and $(2+\\varepsilon)\\frac{n(n+1)}{2n^2} + o(1)$.",
+        "These outer bounds tend to $1 - \\frac{\\varepsilon}{2}$ and $1 + \\frac{\\varepsilon}{2}$. Since $\\varepsilon > 0$ is arbitrary, $\\lim_{n\\to\\infty} \\frac{S_n}{n^2} = 1$.",
         "Thus **(I) may be false, while (II) is always true** $\\implies$ **(C)**."
       ],
       "alternativeApproaches": [
@@ -3252,9 +3261,10 @@
           "sketch": "$\\frac{1}{n}\\left[\\sum_{k=1}^{2n} 1 + \\frac{1}{n}\\sum_{k=1}^{2n} k\\right] = \\frac{1}{n}\\left[2n + \\frac{2n(2n+1)}{2n}\\right] = 2 + 2 + \\frac{1}{n} \\to 4$."
         }
       ],
-      "commonMistake": "Integrating over $[0,1]$ instead of $[0,2]$: Seeing $\\frac{1}{n}$ outside makes students assume the upper limit is $1$, giving $\\frac{3}{2}$ instead of $4$.",
+      "commonMistake": "Integrating over $[0,1]$ instead of $[0,2]$: Seeing $\\frac{1}{n}$ outside makes students assume the upper limit is $1$, giving $\\frac{3}{2}$ instead of $4$. Miscounting the constant term $1$: Writing $\\frac{1}{n}\\sum_{k=1}^{2n} 1 = 1$ instead of $2$ cuts the answer in half.",
       "commonMistakePoints": [
-        "**Integrating over $[0,1]$ instead of $[0,2]$:** Seeing $\\frac{1}{n}$ outside makes students assume the upper limit is $1$, giving $\\frac{3}{2}$ instead of $4$."
+        "**Integrating over $[0,1]$ instead of $[0,2]$:** Seeing $\\frac{1}{n}$ outside makes students assume the upper limit is $1$, giving $\\frac{3}{2}$ instead of $4$.",
+        "**Miscounting the constant term $1$:** Writing $\\frac{1}{n}\\sum_{k=1}^{2n} 1 = 1$ instead of $2$ cuts the answer in half."
       ],
       "spotItFast": "$\\sum_{k=1}^{an} \\frac{1}{n} f(k/n)$; $\\binom{2n}{k}/4^n$; or $\\binom{n}{k} c^k (n-c)^{n-k}/n^n$.",
       "patternShortcut": "$\\frac{1}{n}\\sum f(\\frac{k}{n}) \\to \\int_0^1 f$; binomial symmetry / Poisson limit for $\\binom{n}{k}p^k(1-p)^{n-k}$.",
@@ -3630,9 +3640,10 @@
           "sketch": "$a_1 = 2$, $a_2 = \\frac{18}{13} \\approx 1.385$, $a_3 \\approx 1.148$: clearly strictly decreasing toward $1$, eliminating (A), (C), (D) instantly."
         }
       ],
-      "commonMistake": "Picking the constant term $\\frac{8}{13}$ as the limit (option C): For $a_{n+1} = p a_n + q$ with $|p| < 1$, the limit is $\\frac{q}{1-p}$, NOT $q$.",
+      "commonMistake": "Picking the constant term $\\frac{8}{13}$ as the limit (option C): For $a_{n+1} = p a_n + q$ with $|p| < 1$, the limit is $\\frac{q}{1-p}$, NOT $q$. Solving $l = \\frac{5l+8}{13}$ blindly: Always confirm monotonicity and boundedness (or contraction $|p| = \\frac{5}{13} < 1$) before claiming the limit exists.",
       "commonMistakePoints": [
-        "**Picking the constant term $\\frac{8}{13}$ as the limit (option C):** For $a_{n+1} = p a_n + q$ with $|p| < 1$, the limit is $\\frac{q}{1-p}$, NOT $q$."
+        "**Picking the constant term $\\frac{8}{13}$ as the limit (option C):** For $a_{n+1} = p a_n + q$ with $|p| < 1$, the limit is $\\frac{q}{1-p}$, NOT $q$.",
+        "**Solving $l = \\frac{5l+8}{13}$ blindly:** Always confirm monotonicity and boundedness (or contraction $|p| = \\frac{5}{13} < 1$) before claiming the limit exists."
       ],
       "spotItFast": "$x_{n+1} = f(x_n)$ with initial seed $x_1$ given.",
       "patternShortcut": "Prove monotonicity + bound FIRST; then solve $l = f(l)$; use AM–GM for $a(x + b/x)$.",
@@ -3845,9 +3856,10 @@
           "sketch": "$\\frac{a_{n+1}}{a_n} = \\left(\\frac{5}{a_n}\\right)^{1/5} > 1$ whenever $0 < a_n < 5$, and $a_{n+1} = 5^{1/5}a_n^{4/5} < 5^{1/5}5^{4/5} = 5$ by induction."
         }
       ],
-      "commonMistake": "Guessing $\\{a_n\\}$ decreases because of exponent $\\frac{4}{5} < 1$: Whether a weighted geometric mean pulls up or down depends on whether $a_1$ starts *below* or *above* the fixed point $5$.",
+      "commonMistake": "Guessing $\\{a_n\\}$ decreases because of exponent $\\frac{4}{5} < 1$: Whether a weighted geometric mean pulls up or down depends on whether $a_1$ starts *below* or *above* the fixed point $5$. Dropping the constant $5^{1/5}$ when solving for $l$: Setting $l = l^{4/5}$ wrongly gives $l = 1$ instead of $l^{1/5} = 5^{1/5} \\implies l = 5$.",
       "commonMistakePoints": [
-        "**Guessing $\\{a_n\\}$ decreases because of exponent $\\frac{4}{5} < 1$:** Whether a weighted geometric mean pulls up or down depends on whether $a_1$ starts *below* or *above* the fixed point $5$."
+        "**Guessing $\\{a_n\\}$ decreases because of exponent $\\frac{4}{5} < 1$:** Whether a weighted geometric mean pulls up or down depends on whether $a_1$ starts *below* or *above* the fixed point $5$.",
+        "**Dropping the constant $5^{1/5}$ when solving for $l$:** Setting $l = l^{4/5}$ wrongly gives $l = 1$ instead of $l^{1/5} = 5^{1/5} \\implies l = 5$."
       ],
       "spotItFast": "$x_{n+1} = f(x_n)$ with initial seed $x_1$ given.",
       "patternShortcut": "Prove monotonicity + bound FIRST; then solve $l = f(l)$; use AM–GM for $a(x + b/x)$.",
@@ -3913,9 +3925,10 @@
           "sketch": "$a_1 = 3$, $a_2 = \\frac{9-6+6}{2} = 4.5$, $a_3 = \\frac{20.25-9+6}{2} = 8.625$ — exploding rapidly upward, leaving only (B) plausible."
         }
       ],
-      "commonMistake": "Assuming every recurrence has a finite limit: Always compute the discriminant of $l = f(l)$ before guessing a root (note (A) lures students who recall a similar convergent JAM recurrence with $+4$ instead of $+6$!).",
+      "commonMistake": "Assuming every recurrence has a finite limit: Always compute the discriminant of $l = f(l)$ before guessing a root (note (A) lures students who recall a similar convergent JAM recurrence with $+4$ instead of $+6$!). Skipping a 2-term sanity check: Computing $a_2 = 4.5$ and $a_3 = 8.625$ from $a_1 = 3$ immediately flags rapid divergence to $+\\infty$.",
       "commonMistakePoints": [
-        "**Assuming every recurrence has a finite limit:** Always compute the discriminant of $l = f(l)$ before guessing a root (note (A) lures students who recall a similar convergent JAM recurrence with $+4$ instead of $+6$!)."
+        "**Assuming every recurrence has a finite limit:** Always compute the discriminant of $l = f(l)$ before guessing a root (note (A) lures students who recall a similar convergent JAM recurrence with $+4$ instead of $+6$!).",
+        "**Skipping a 2-term sanity check:** Computing $a_2 = 4.5$ and $a_3 = 8.625$ from $a_1 = 3$ immediately flags rapid divergence to $+\\infty$."
       ],
       "spotItFast": "$x_{n+1} = f(x_n)$ with initial seed $x_1$ given.",
       "patternShortcut": "Prove monotonicity + bound FIRST; then solve $l = f(l)$; use AM–GM for $a(x + b/x)$.",
@@ -4028,9 +4041,10 @@
           "sketch": "Rearrange to $x_{n+2} + \\frac{1}{2}x_{n+1} = x_{n+1} + \\frac{1}{2}x_n = \\dots = x_2 + \\frac{1}{2}x_1 = 9$. Taking $n\\to\\infty$ gives $\\frac{3}{2}l = 9 \\implies l = 6$ in one line!"
         }
       ],
-      "commonMistake": "Guessing the unweighted average $\\frac{x_1+x_2}{2} = 5$: $x_2$ always receives double weight because it enters both $x_3$ and $x_4$ directly.",
+      "commonMistake": "Guessing the unweighted average $\\frac{x_1+x_2}{2} = 5$: $x_2$ always receives double weight because it enters both $x_3$ and $x_4$ directly. Substituting $x_{n+2} = x_{n+1} = x_n = l$: That collapses to the trivial identity $l = l$ ($0 = 0$) — switch to differences $d_n = x_n - x_{n-1}$ or the invariant $x_{n+1} + \\frac{1}{2}x_n$.",
       "commonMistakePoints": [
-        "**Guessing the unweighted average $\\frac{x_1+x_2}{2} = 5$:** $x_2$ always receives **double** weight because it enters both $x_3$ and $x_4$ directly."
+        "**Guessing the unweighted average $\\frac{x_1+x_2}{2} = 5$:** $x_2$ always receives **double** weight because it enters both $x_3$ and $x_4$ directly.",
+        "**Substituting $x_{n+2} = x_{n+1} = x_n = l$:** That collapses to the trivial identity $l = l$ ($0 = 0$) — switch to differences $d_n = x_n - x_{n-1}$ or the invariant $x_{n+1} + \\frac{1}{2}x_n$."
       ],
       "spotItFast": "$x_{n+2}$ depends on $x_{n+1}, x_n$; $l=f(l)$ collapses to $0=0$; coupled $(a_n, b_n)$ pair.",
       "patternShortcut": "$x_{n+2} = \\frac{x_n+x_{n+1}}{2} \\to \\frac{x_1+2x_2}{3}$; GM via $\\ln$; $d_n = a_n - a_{n-1}$.",
@@ -4295,9 +4309,10 @@
           "sketch": "$a_2 = 6.5$, $b_2 = \\frac{72}{13} \\approx 5.538$: notice $6.5 \\times \\frac{72}{13} = 36$ and both sit symmetrically around $6$."
         }
       ],
-      "commonMistake": "Confusing AM--HM with AM--GM: AM--GM has NO elementary closed-form limit, whereas AM--HM always preserves $a_n b_n = a_1 b_1$ and converges to $\\sqrt{a_1 b_1}$.",
+      "commonMistake": "Confusing AM--HM with AM--GM: AM--GM has NO elementary closed-form limit, whereas AM--HM always preserves $a_n b_n = a_1 b_1$ and converges to $\\sqrt{a_1 b_1}$. Reversing monotonicity directions: Since $b_n \\le a_n$, the upper sequence $a_n$ *decreases* from $9$ toward $6$, while the lower sequence $b_n$ *increases* from $4$ toward $6$.",
       "commonMistakePoints": [
-        "**Confusing AM--HM with AM--GM:** AM--GM has NO elementary closed-form limit, whereas AM--HM always preserves $a_n b_n = a_1 b_1$ and converges to $\\sqrt{a_1 b_1}$."
+        "**Confusing AM--HM with AM--GM:** AM--GM has NO elementary closed-form limit, whereas AM--HM always preserves $a_n b_n = a_1 b_1$ and converges to $\\sqrt{a_1 b_1}$.",
+        "**Reversing monotonicity directions:** Since $b_n \\le a_n$, the upper sequence $a_n$ *decreases* from $9$ toward $6$, while the lower sequence $b_n$ *increases* from $4$ toward $6$."
       ],
       "spotItFast": "$x_{n+2}$ depends on $x_{n+1}, x_n$; $l=f(l)$ collapses to $0=0$; coupled $(a_n, b_n)$ pair.",
       "patternShortcut": "$x_{n+2} = \\frac{x_n+x_{n+1}}{2} \\to \\frac{x_1+2x_2}{3}$; GM via $\\ln$; $d_n = a_n - a_{n-1}$.",
@@ -4470,9 +4485,10 @@
           "sketch": "$\\sum \\frac{n}{n!} = \\left.(x e^x)'\\right|_{x=1}$ gives $e$, and $\\sum \\frac{n^2}{n!} = \\left.[x(x e^x)']\\right|_{x=1} = 2e$. Thus $2e + 3e + (e-1) = 6e - 1$."
         }
       ],
-      "commonMistake": "Forgetting the missing $n=0$ term in Part 3: Writing $\\sum_{n=1}^\\infty \\frac{1}{n!} = e$ instead of $e - 1$ gives $A + B = 6$ instead of $5$!",
+      "commonMistake": "Forgetting the missing $n=0$ term in Part 3: Writing $\\sum_{n=1}^\\infty \\frac{1}{n!} = e$ instead of $e - 1$ gives $A + B = 6$ instead of $5$! Rewriting $n^2$ inaccurately: Writing $n^2 = n(n-1)$ instead of $n(n-1) + n$ drops an entire $+n$ term, turning $n(n-1) + 4n + 1$ into $n(n-1) + 3n + 1$.",
       "commonMistakePoints": [
-        "**Forgetting the missing $n=0$ term in Part 3:** Writing $\\sum_{n=1}^\\infty \\frac{1}{n!} = e$ instead of $e - 1$ gives $A + B = 6$ instead of $5$!"
+        "**Forgetting the missing $n=0$ term in Part 3:** Writing $\\sum_{n=1}^\\infty \\frac{1}{n!} = e$ instead of $e - 1$ gives $A + B = 6$ instead of $5$!",
+        "**Rewriting $n^2$ inaccurately:** Writing $n^2 = n(n-1)$ instead of $n(n-1) + n$ drops an entire $+n$ term, turning $n(n-1) + 4n + 1$ into $n(n-1) + 3n + 1$."
       ],
       "spotItFast": "Partial fractions; $\\sum(f(n+1)-f(n))$; $\\sum \\frac{P(n)}{n!}$; or $k\\cdot r^k$.",
       "patternShortcut": "Check $x_n \\to 0$ first; $\\sum(a_n - a_{n+1}) = a_1 - l$; AGP $\\frac{a}{1-r} + \\frac{dr}{(1-r)^2}$.",
@@ -4945,7 +4961,8 @@
         "Conv $+$ div $=$ div $\\implies \\sum(a_n + b_n)$ does not converge (**D TRUE**). Answer: **(A), (C), (D)**."
       ],
       "standardSteps": [
-        "**Test $\\sum |a_n|$:** For every real $x$, $|\\sin x| \\le |x|$ and $|\\cos x| \\le 1$. Thus $0 \\le |a_n| \\le n^{1/2}\\cdot\\left(\\frac{1}{n}\\right)^2\\cdot 1 = \\frac{1}{n^{3/2}}$. Since $\\sum \\frac{1}{n^{3/2}}$ converges ($p = \\frac{3}{2} > 1$), DCT guarantees $\\sum |a_n|$ converges, i.e., $\\sum a_n$ converges **absolutely**. **(A TRUE)**",
+        "**Bound $|a_n|$:** Since $|\\sin x| \\le |x|$ and $|\\cos x| \\le 1$, we get $0 \\le |a_n| \\le n^{1/2}\\cdot\\left(\\frac{1}{n}\\right)^2\\cdot 1 = \\frac{1}{n^{3/2}}$.",
+        "**Conclude absolute convergence:** Because $\\sum \\frac{1}{n^{3/2}}$ converges ($p = \\frac{3}{2} > 1$), DCT guarantees $\\sum |a_n|$ converges, so $\\sum a_n$ converges **absolutely**. **(A TRUE)**",
         "**Test $b_n \\to 0$:** Write $b_n = \\left[n\\sin\\!\\left(\\frac{1}{n}\\right)\\right]\\cos n$. As $n\\to\\infty$, $n\\sin(1/n) = \\frac{\\sin(1/n)}{1/n} \\to 1$.",
         "However, $\\{\\cos n\\}$ does NOT converge to $0$ (its limit points fill all of $[-1,1]$). Therefore $\\{b_n\\}$ does NOT converge to $0$.",
         "By the $n$th term (divergence) test, $\\sum b_n$ fails to converge (cannot converge conditionally either!). **(C TRUE, B FALSE)**",
@@ -5272,7 +5289,8 @@
         "$S_2 \\sim \\sum \\dfrac{1}{\\sqrt{\\pi}\\,n^{3/2}}$ ($p = \\frac{3}{2} > 1$) $\\implies$ **converges**. Answer: **(B)**."
       ],
       "standardSteps": [
-        "**Try the ratio test first:** For $a_n = \\frac{1}{4^n}\\binom{2n}{n} = \\frac{(2n)!}{4^n(n!)^2}$, we get $\\frac{a_{n+1}}{a_n} = \\frac{(2n+2)(2n+1)}{4(n+1)^2} = \\frac{2n+1}{2n+2} \\to 1$. Similarly for $S_2$, the ratio tends to $\\lim \\frac{n}{n+1}\\cdot\\frac{2n+1}{2n+2} = 1$. So the ratio test gives NO conclusion for either series.",
+        "**Try the ratio test on $S_1$:** For $a_n = \\frac{1}{4^n}\\binom{2n}{n} = \\frac{(2n)!}{4^n(n!)^2}$, we get $\\frac{a_{n+1}}{a_n} = \\frac{(2n+2)(2n+1)}{4(n+1)^2} = \\frac{2n+1}{2n+2} \\to 1$.",
+        "**Try the ratio test on $S_2$:** The ratio is $\\frac{n}{n+1}\\cdot\\frac{2n+1}{2n+2} \\to 1$ as well, so the ratio test is inconclusive for **both** series.",
         "**Apply Stirling's approximation:** $n! \\sim \\sqrt{2\\pi n}\\left(\\frac{n}{e}\\right)^n$, which gives $\\binom{2n}{n} \\sim \\frac{\\sqrt{4\\pi n}(2n/e)^{2n}}{2\\pi n(n/e)^{2n}} = \\frac{4^n}{\\sqrt{\\pi n}}$.",
         "**Classify $S_1$ by LCT:** $\\frac{a_n}{1/\\sqrt{n}} \\to \\frac{1}{\\sqrt{\\pi}} \\in (0,\\infty)$. Since $\\sum \\frac{1}{n^{1/2}}$ diverges ($p = \\frac{1}{2} \\le 1$), $S_1$ **diverges**.",
         "**Classify $S_2$ by LCT:** $\\frac{a_n/n}{1/n^{3/2}} = \\frac{a_n}{1/\\sqrt{n}} \\to \\frac{1}{\\sqrt{\\pi}} \\in (0,\\infty)$. Since $\\sum \\frac{1}{n^{3/2}}$ converges ($p = \\frac{3}{2} > 1$), $S_2$ **converges**.",
@@ -5613,7 +5631,8 @@
         "Hence the condensed series (and $S$) **converges** $\\implies$ **(B)**."
       ],
       "standardSteps": [
-        "**Verify hypotheses:** For $n \\ge 3$, $\\ln n > 1$ is positive and strictly increasing, so $(\\ln n)^{\\ln n}$ is positive and strictly increasing. Thus $a_n = \\frac{1}{(\\ln n)^{\\ln n}}$ is positive and strictly decreasing on $[3,\\infty)$. (The single $n=2$ term is positive and finite, so dropping it does not affect convergence.)",
+        "**Verify hypotheses:** For $n \\ge 3$, $\\ln n > 1$ is positive and strictly increasing, so $(\\ln n)^{\\ln n}$ is positive and strictly increasing.",
+        "**Drop the initial term:** Thus $a_n = \\frac{1}{(\\ln n)^{\\ln n}}$ is positive and strictly decreasing on $[3,\\infty)$. Dropping the finite $n=2$ term does not affect convergence.",
         "**Apply Cauchy's condensation test:** Put $n = 2^k$ ($k \\ge 2$). Then $\\ln(2^k) = k\\ln 2$, so:",
         "$2^k a_{2^k} = \\frac{2^k}{(k\\ln 2)^{k\\ln 2}} = \\left(\\frac{2}{(k\\ln 2)^{\\ln 2}}\\right)^k$.",
         "**Apply the $k$th root test to the condensed series:** $\\left(2^k a_{2^k}\\right)^{1/k} = \\frac{2}{(k\\ln 2)^{\\ln 2}}$. Since $\\ln 2 \\approx 0.693 > 0$, $(k\\ln 2)^{\\ln 2} \\to +\\infty$, so the $k$th root converges to $0 < 1$.",
@@ -5677,16 +5696,17 @@
           "C"
         ]
       },
-      "solution": "(A) TRUE: Exact textbook statement of Cauchy's condensation test. (B) FALSE: Counterexample to dropping monotonicity! Removing powers of $2$ from $\\sum 1/n$ leaves $\\sum a_n = \\infty$, even though $2^k a_{2^k} = 0$. (C) TRUE: Standard Bertrand series: $\\sum \\frac{1}{n(\\ln n)^p}$ converges iff $p > 1$. (D) FALSE: At $p=1, q=1$, $\\sum \\frac{1}{n\\ln n}$ diverges ($\\int_2^\\infty \\frac{dx}{x\\ln x} = \\infty$). Answer: (A), (C).",
+      "solution": "(A) TRUE: Exact textbook statement of Cauchy's condensation test. (B) FALSE: Counterexample to dropping monotonicity! Removing powers of $2$ from $\\sum 1/n$ leaves $\\sum a_n = \\infty$, even though $2^k a_{2^k} = 0$. (C) TRUE: Standard log-scale $p$-series: $\\sum \\frac{1}{n(\\ln n)^p}$ converges iff $p > 1$. (D) FALSE: At $p=1, q=1$, $\\sum \\frac{1}{n\\ln n}$ diverges ($\\int_2^\\infty \\frac{dx}{x\\ln x} = \\infty$). Answer: (A), (C).",
       "fastSteps": [
         "**(A) TRUE:** Exact textbook statement of Cauchy's condensation test.",
         "**(B) FALSE:** Counterexample to dropping monotonicity! Removing powers of $2$ from $\\sum 1/n$ leaves $\\sum a_n = \\infty$, even though $2^k a_{2^k} = 0$.",
-        "**(C) TRUE:** Standard Bertrand series: $\\sum \\frac{1}{n(\\ln n)^p}$ converges iff $p > 1$.",
+        "**(C) TRUE:** Standard log-scale $p$-series: $\\sum \\frac{1}{n(\\ln n)^p}$ converges iff $p > 1$.",
         "**(D) FALSE:** At $p=1, q=1$, $\\sum \\frac{1}{n\\ln n}$ diverges ($\\int_2^\\infty \\frac{dx}{x\\ln x} = \\infty$). Answer: **(A), (C)**."
       ],
       "standardSteps": [
         "**Check (A):** If $a_n \\ge 0$ is monotonically non-increasing, grouping terms in blocks of size $2^k$ ($n = 2^k, \\dots, 2^{k+1}-1$) yields $\\frac{1}{2}\\sum 2^k a_{2^k} \\le \\sum a_n \\le \\sum 2^k a_{2^k}$, proving equivalence. **(TRUE)**",
-        "**Check (B):** The sequence $a_n$ jumps between $0$ (at $n = 2^k$) and $\\frac{1}{n} > 0$ (at non-powers of $2$), so it is **NOT** non-increasing! Therefore Cauchy's condensation test does NOT apply. Indeed, $\\sum_{n=1}^\\infty a_n = \\left(\\sum_{n=1}^\\infty \\frac{1}{n}\\right) - \\left(\\sum_{k=0}^\\infty \\frac{1}{2^k}\\right) = \\infty - 2 = \\infty$. **(FALSE)**",
+        "**Check (B) — hypothesis fails:** The sequence $a_n$ jumps between $0$ (at $n = 2^k$) and $\\frac{1}{n} > 0$ (elsewhere), so it is **NOT** non-increasing! Thus Cauchy's condensation test does NOT apply.",
+        "**Check (B) — actual sum:** Indeed, $\\sum_{n=1}^\\infty a_n = \\left(\\sum_{n=1}^\\infty \\frac{1}{n}\\right) - \\left(\\sum_{k=0}^\\infty \\frac{1}{2^k}\\right) = \\infty - 2 = \\infty$. **(FALSE)**",
         "**Check (C):** For $n \\ge 2$, $\\frac{1}{n(\\ln n)^p}$ is positive and decreasing for $p \\ge 0$ (and $\\not\\to 0$ or $\\ge \\frac{1}{n}$ for $p < 0$). Condensing gives $\\sum \\frac{1}{(k\\ln 2)^p}$, which converges iff $p > 1$. **(TRUE)**",
         "**Check (D):** Plugging $p = 1, q = 1$ gives $\\sum_{n=2}^\\infty \\frac{1}{n\\ln n}$, which diverges by the integral test since $\\int_2^B \\frac{dx}{x\\ln x} = \\ln\\ln B - \\ln\\ln 2 \\to \\infty$. **(FALSE)**"
       ],
@@ -5826,9 +5846,10 @@
           "sketch": "For any $p > 1$, choose $\\varepsilon = \\frac{p-1}{2} > 0$. Eventually $\\ln n < n^\\varepsilon$, so $\\frac{\\ln n}{n^p} < \\frac{1}{n^{1+\\varepsilon}}$ (converges by $p$-test). For $p = 1$, $\\frac{\\ln n}{n} > \\frac{1}{n}$ ($n\\ge 3$, diverges)."
         }
       ],
-      "commonMistake": "Thinking $\\ln n$ pushes the threshold from $p > 1$ to $p > 2$ (option C): Any fixed positive power $n^\\varepsilon$ defeats $\\ln n$, so $p = 1.01$ already converges!",
+      "commonMistake": "Thinking $\\ln n$ pushes the threshold from $p > 1$ to $p > 2$ (option C): Any fixed positive power $n^\\varepsilon$ defeats $\\ln n$, so $p = 1.01$ already converges! Assuming $p = 1$ converges because $\\frac{\\ln n}{n} \\to 0$: For $n \\ge 3$, $\\frac{\\ln n}{n} > \\frac{1}{n}$, so the series diverges by DCT.",
       "commonMistakePoints": [
-        "**Thinking $\\ln n$ pushes the threshold from $p > 1$ to $p > 2$ (option C):** Any fixed positive power $n^\\varepsilon$ defeats $\\ln n$, so $p = 1.01$ already converges!"
+        "**Thinking $\\ln n$ pushes the threshold from $p > 1$ to $p > 2$ (option C):** Any fixed positive power $n^\\varepsilon$ defeats $\\ln n$, so $p = 1.01$ already converges!",
+        "**Assuming $p = 1$ converges because $\\frac{\\ln n}{n} \\to 0$:** For $n \\ge 3$, $\\frac{\\ln n}{n} > \\frac{1}{n}$, so the series diverges by DCT."
       ],
       "spotItFast": "$\\frac{1}{n(\\ln n)^p}$, $\\frac{1}{n\\ln n(\\ln\\ln n)^p}$, $\\frac{1}{(\\ln n)^{\\ln n}}$, or $\\frac{\\ln n}{n^p}$.",
       "patternShortcut": "For $a_n \\downarrow 0$: $\\sum a_n \\text{ conv} \\iff \\sum 2^k a_{2^k} \\text{ conv}$; $\\int_k^\\infty f(x)\\,dx$ gives tail bounds.",
@@ -5885,7 +5906,8 @@
         "**Simplify the trig factors:** For every integer $n \\ge 1$:",
         "$\\cos(n\\pi) = -1, +1, -1, +1, \\dots = (-1)^n$.",
         "$\\sin\\!\\left(\\frac{(2n-1)\\pi}{2}\\right) = \\sin\\!\\left(\\frac{\\pi}{2}\\right), \\sin\\!\\left(\\frac{3\\pi}{2}\\right), \\dots = +1, -1, +1, -1, \\dots = (-1)^{n+1}$.",
-        "**Classify $S_1 = \\sum_{n=1}^\\infty \\frac{(-1)^n}{\\sqrt{n}}$:** First test absolute convergence: $\\sum |a_n| = \\sum \\frac{1}{n^{1/2}}$ diverges ($p = \\frac{1}{2} \\le 1$). Next apply Leibniz's test: $b_n = \\frac{1}{\\sqrt{n}} > 0$ is strictly decreasing and $\\lim b_n = 0$, so $S_1$ converges. Hence $S_1$ is **conditionally convergent**.",
+        "**Classify $S_1 = \\sum_{n=1}^\\infty \\frac{(-1)^n}{\\sqrt{n}}$ — abs conv:** Testing $\\sum |a_n| = \\sum \\frac{1}{n^{1/2}}$ gives divergence ($p = \\frac{1}{2} \\le 1$), so it is NOT absolutely convergent.",
+        "**Classify $S_1$ — Leibniz test:** Since $b_n = \\frac{1}{\\sqrt{n}} > 0$ strictly decreases to $0$, Leibniz proves $S_1$ converges. Hence $S_1$ is **conditionally convergent**.",
         "**Classify $S_2 = \\sum_{n=1}^\\infty \\frac{(-1)^{n+1}}{n^{3/2}}$:** Test absolute convergence first: $\\sum |c_n| = \\sum \\frac{1}{n^{3/2}}$ converges ($p = \\frac{3}{2} > 1$). Hence $S_2$ is **absolutely convergent** (and therefore convergent). Answer: **(A)**."
       ],
       "alternativeApproaches": [
@@ -5963,9 +5985,10 @@
           "sketch": "For $k \\ge 1$, $\\frac{1}{2k-1} - \\frac{1}{4k^2} = \\frac{4k^2 - 2k + 1}{4k^2(2k-1)} \\sim \\frac{1}{2k}$ — positive and harmonic, so it diverges to $+\\infty$ by LCT!"
         }
       ],
-      "commonMistake": "Applying Leibniz's test with only 2 of the 3 conditions (option A): Checking alternating signs + $|a_n| \\to 0$ WITHOUT checking $b_{n+1} \\le b_n$ is one of the most classic real-analysis traps.",
+      "commonMistake": "Applying Leibniz's test with only 2 of the 3 conditions (option A): Checking alternating signs + $|a_n| \\to 0$ WITHOUT checking $b_{n+1} \\le b_n$ is one of the most classic real-analysis traps. Splitting odd and even terms prematurely: Treating $\\sum a_n$ as $\\sum \\frac{1}{2k-1} - \\sum \\frac{1}{4k^2}$ works cleanly here only to spot $\\infty - \\text{finite} = \\infty$ — never split a conditionally convergent series blindly.",
       "commonMistakePoints": [
-        "**Applying Leibniz's test with only 2 of the 3 conditions (option A):** Checking alternating signs + $|a_n| \\to 0$ WITHOUT checking $b_{n+1} \\le b_n$ is one of the most classic real-analysis traps."
+        "**Applying Leibniz's test with only 2 of the 3 conditions (option A):** Checking alternating signs + $|a_n| \\to 0$ WITHOUT checking $b_{n+1} \\le b_n$ is one of the most classic real-analysis traps.",
+        "**Splitting odd and even terms prematurely:** Treating $\\sum a_n$ as $\\sum \\frac{1}{2k-1} - \\sum \\frac{1}{4k^2}$ works cleanly here only to spot $\\infty - \\text{finite} = \\infty$ — never split a conditionally convergent series blindly."
       ],
       "spotItFast": "$(-1)^n$, $\\cos(n\\pi)$, $\\sin\\frac{(2n-1)\\pi}{2}$, or $\\ln\\!\\left(1 + \\frac{(-1)^n}{n^p}\\right)$.",
       "patternShortcut": "Check abs conv first; then $b_n \\downarrow 0$; expand $\\ln(1+u) = u - \\frac{u^2}{2} + \\dots$.",
@@ -6026,8 +6049,11 @@
       "standardSteps": [
         "**Apply the 2nd-order Taylor expansion of $\\ln(1+u)$:** For $|u| < 1$, $\\ln(1+u) = u - \\frac{u^2}{2} + R(u)$ with $|R(u)| \\le C|u|^3$ (for $|u| \\le \\frac{1}{2}$). Substituting $u = \\frac{(-1)^n}{n^p}$ yields:",
         "$\\ln\\!\\left(1 + \\frac{(-1)^n}{n^p}\\right) = \\frac{(-1)^n}{n^p} - \\frac{1}{2n^{2p}} + O\\!\\left(\\frac{1}{n^{3p}}\\right)$.",
-        "**Analyze (B) and (C):** For $p > 0$, $\\sum \\frac{(-1)^n}{n^p}$ always converges (Leibniz). When $p > \\frac{1}{2}$, we have $2p > 1$ and $3p > \\frac{3}{2} > 1$, so both $\\sum \\frac{1}{2n^{2p}}$ and $\\sum O(n^{-3p})$ converge — thus $S(p)$ converges. When $p = \\frac{1}{2}$, $\\sum \\frac{(-1)^n}{\\sqrt{n}}$ converges, $\\sum O(n^{-3/2})$ converges, and $-\\sum \\frac{1}{2n} \\to -\\infty$, so $S(1/2) \\to -\\infty$. (For $0 < p < \\frac{1}{2}$, write $\\ln(1+u) = u - \\frac{u^2}{2} + \\frac{u^3}{3} - \\dots$ or pair consecutive terms: $(1 + \\frac{1}{2k^p})(1 - \\frac{1}{(2k+1)^p}) = 1 - \\frac{1}{4k^{2p}} + O(k^{-p-1}) < 1$, giving divergence to $-\\infty$!) **(B, C TRUE)**",
-        "**Analyze (A):** At $p = 1$, the partial sum $S_N = \\ln\\prod_{n=2}^N \\left(1 + \\frac{(-1)^n}{n}\\right)$. Pairing $(2k, 2k+1)$ gives $\\frac{2k+1}{2k}\\cdot\\frac{2k}{2k+1} = 1$. Thus $S_{2m+1} = \\ln 1 = 0$ and $S_{2m} = \\ln\\frac{2m+1}{2m} \\to 0$. Hence $S(1) = 0$. Since $|a_n| \\sim \\frac{1}{n}$, convergence is conditional. **(A TRUE)**",
+        "**Check $p > \\frac{1}{2}$:** Here $\\sum \\frac{(-1)^n}{n^p}$ converges by Leibniz, and since $2p > 1$ and $3p > \\frac{3}{2} > 1$, both $\\sum \\frac{1}{2n^{2p}}$ and $\\sum O(n^{-3p})$ converge — so $S(p)$ converges. **(B TRUE)**",
+        "**Check $p = \\frac{1}{2}$:** $\\sum \\frac{(-1)^n}{\\sqrt{n}}$ and $\\sum O(n^{-3/2})$ converge, while $-\\sum \\frac{1}{2n} \\to -\\infty$, so $S(1/2) \\to -\\infty$. **(C TRUE)**",
+        "**Check $0 < p < \\frac{1}{2}$:** Pairing $(2k, 2k+1)$ gives $\\left(1 + \\frac{1}{2k^p}\\right)\\left(1 - \\frac{1}{(2k+1)^p}\\right) = 1 - \\frac{1}{4k^{2p}} + O(k^{-p-1}) < 1$, yielding divergence to $-\\infty$ as well!",
+        "**Analyze (A) — pairing at $p = 1$:** $S_N = \\ln\\prod_{n=2}^N \\left(1 + \\frac{(-1)^n}{n}\\right)$. Pairing $(2k, 2k+1)$ gives $\\frac{2k+1}{2k}\\cdot\\frac{2k}{2k+1} = 1$.",
+        "**Analyze (A) — limit:** Thus $S_{2m+1} = \\ln 1 = 0$ and $S_{2m} = \\ln\\frac{2m+1}{2m} \\to 0$, so $S(1) = 0$. Since $|a_n| \\sim \\frac{1}{n}$, convergence is conditional. **(A TRUE)**",
         "**Analyze (D):** Since $\\lim \\frac{|\\ln(1+(-1)^n/n^p)|}{n^{-p}} = 1$, LCT gives $\\sum |a_n| < \\infty \\iff p > 1$. **(D TRUE)**"
       ],
       "alternativeApproaches": [
@@ -6099,7 +6125,8 @@
       "standardSteps": [
         "**Check (A):** $\\sum_{n=1}^\\infty |(-1)^{n+1} 2^{-n}| = \\sum_{n=1}^\\infty 2^{-n} = 1 < \\infty$, so the series converges absolutely. **(TRUE)**",
         "**Compute $s_n = a_1 + \\dots + a_n$:** $s_n = \\frac{1/2(1 - 2^{-n})}{1 - 1/2} = 1 - 2^{-n}$. Note $\\frac{1}{2} \\le s_n < 1$ and $s_n \\to 1$.",
-        "**Check (B):** Let $b_n = \\frac{1 - 2^{-n}}{n} > 0$. Clearly $b_n \\to 0$. To verify monotonicity, differentiate $f(x) = \\frac{1 - 2^{-x}}{x}$: $f'(x) = \\frac{x 2^{-x}\\ln 2 - (1 - 2^{-x})}{x^2} = \\frac{2^{-x}(t + 1 - e^t)}{x^2}$, where $t = x\\ln 2 > 0$. Since $e^t > 1 + t$ for all $t > 0$, we have $f'(x) < 0$ for all $x > 0$! So $b_n \\downarrow 0$ and (B) converges by Leibniz. Meanwhile, $\\sum b_n \\ge \\sum \\frac{1}{2n} = \\infty$, so convergence is **conditional**. **(TRUE)**",
+        "**Check (B) — monotonicity:** Let $b_n = \\frac{1 - 2^{-n}}{n} > 0$, so $b_n \\to 0$. Differentiating $f(x) = \\frac{1 - 2^{-x}}{x}$ with $t = x\\ln 2 > 0$ gives $f'(x) = \\frac{2^{-x}(t + 1 - e^t)}{x^2} < 0$ (since $e^t > 1 + t$).",
+        "**Check (B) — verdict:** Thus $b_n \\downarrow 0$ and (B) converges by Leibniz. Because $\\sum b_n \\ge \\sum \\frac{1}{2n} = \\infty$, convergence is **conditional**. **(TRUE)**",
         "**Check (C):** Since $|\\sin(1/a_n)| \\le 1$, we have $|a_n \\sin(1/a_n)| \\le 2^{-n}$. By DCT, $\\sum |a_n \\sin(1/a_n)| < \\infty$. **(TRUE)**",
         "**Check (D):** Test absolute convergence: $\\sum \\left|\\frac{(-1)^{n+1} s_n}{n^{1/2}}\\right| \\ge \\sum \\frac{1}{2\\sqrt{n}} = \\infty$, so it is NOT absolutely convergent. **(FALSE)**"
       ],
@@ -6168,9 +6195,10 @@
           "sketch": "Since $S_{2m} < S < S_{2m+1}$ and $S_{2m+1} - S_{2m} = b_{2m+1}$, any partial sum $S_N$ differs from $S$ by less than the step to the next partial sum, $b_{N+1}$."
         }
       ],
-      "commonMistake": "Using $b_N \\le 0.05$ instead of $b_{N+1} \\le 0.05$: Off-by-one error yielding $20$ instead of $19$!",
+      "commonMistake": "Using $b_N \\le 0.05$ instead of $b_{N+1} \\le 0.05$: Off-by-one error yielding $20$ instead of $19$! Using strict inequality $<$ instead of $\\le$: Solving $\\frac{1}{N+1} < 0.05$ wrongly discards $N = 19$, where $\\frac{1}{20} = 0.05$ exactly satisfies the bound.",
       "commonMistakePoints": [
-        "**Using $b_N \\le 0.05$ instead of $b_{N+1} \\le 0.05$:** Off-by-one error yielding $20$ instead of $19$!"
+        "**Using $b_N \\le 0.05$ instead of $b_{N+1} \\le 0.05$:** Off-by-one error yielding $20$ instead of $19$!",
+        "**Using strict inequality $<$ instead of $\\le$:** Solving $\\frac{1}{N+1} < 0.05$ wrongly discards $N = 19$, where $\\frac{1}{20} = 0.05$ exactly satisfies the bound."
       ],
       "spotItFast": "$(-1)^n$, $\\cos(n\\pi)$, $\\sin\\frac{(2n-1)\\pi}{2}$, or $\\ln\\!\\left(1 + \\frac{(-1)^n}{n^p}\\right)$.",
       "patternShortcut": "Check abs conv first; then $b_n \\downarrow 0$; expand $\\ln(1+u) = u - \\frac{u^2}{2} + \\dots$.",
@@ -6307,9 +6335,10 @@
           "sketch": "$\\sum_{n=1}^N \\frac{\\sqrt{a_n}}{n^{3/4}} \\le \\left(\\sum_{n=1}^N a_n\\right)^{1/2}\\left(\\sum_{n=1}^N \\frac{1}{n^{3/2}}\\right)^{1/2} < \\infty$ — bounded increasing partial sums converge!"
         }
       ],
-      "commonMistake": "Only testing $a_n = 1/n^p$ ($p > 1$) on (C): For any $p > 1$, $\\frac{\\sqrt{a_n}}{\\sqrt{n}} = n^{-(p+1)/2}$ converges — which hides the logarithmic boundary counterexample $a_n = \\frac{1}{n(\\ln n)^2}$!",
+      "commonMistake": "Only testing $a_n = 1/n^p$ ($p > 1$) on (C): For any $p > 1$, $\\frac{\\sqrt{a_n}}{\\sqrt{n}} = n^{-(p+1)/2}$ converges — which hides the logarithmic boundary counterexample $a_n = \\frac{1}{n(\\ln n)^2}$! Forgetting the positivity hypothesis in (D): Since $a_n > 0$ and $a_n \\to 0$, eventually $0 < a_n < 1$ so $\\sin^2 a_n \\le a_n^2 \\le a_n$ — without positivity/eventual smallness, this comparison fails.",
       "commonMistakePoints": [
-        "**Only testing $a_n = 1/n^p$ ($p > 1$) on (C):** For any $p > 1$, $\\frac{\\sqrt{a_n}}{\\sqrt{n}} = n^{-(p+1)/2}$ converges — which hides the logarithmic boundary counterexample $a_n = \\frac{1}{n(\\ln n)^2}$!"
+        "**Only testing $a_n = 1/n^p$ ($p > 1$) on (C):** For any $p > 1$, $\\frac{\\sqrt{a_n}}{\\sqrt{n}} = n^{-(p+1)/2}$ converges — which hides the logarithmic boundary counterexample $a_n = \\frac{1}{n(\\ln n)^2}$!",
+        "**Forgetting the positivity hypothesis in (D):** Since $a_n > 0$ and $a_n \\to 0$, eventually $0 < a_n < 1$ so $\\sin^2 a_n \\le a_n^2 \\le a_n$ — without positivity/eventual smallness, this comparison fails."
       ],
       "spotItFast": "\\\"Given $\\sum a_n$ converges, which statement is ALWAYS TRUE / FALSE?\\\"",
       "patternShortcut": "AM–GM $\\sqrt{a_n a_{n+1}} \\le \\frac{a_n+a_{n+1}}{2}$; CS $\\sum \\frac{\\sqrt{a_n}}{n^p}$ ($p > \\frac{1}{2}$); test $a_n = \\frac{1}{n(\\ln n)^2}$.",
@@ -6367,7 +6396,8 @@
         "**Refute (A):** Take $a_n = \\frac{(-1)^n}{\\sqrt{n}}$. It converges by Leibniz's test, yet $\\sum a_n^2 = \\sum \\frac{1}{n}$ diverges. **(FALSE)**",
         "**Refute (B):** Take $a_n = \\frac{(-1)^n}{n}$. It converges conditionally by Leibniz, yet $\\sum |a_n| = \\sum \\frac{1}{n}$ diverges. **(FALSE)**",
         "**Refute (C):** Take $a_n = \\frac{(-1)^n}{\\sqrt{n}}$. It converges, yet testing absolute convergence gives $\\sum \\left|\\frac{a_n}{\\sqrt{n}}\\right| = \\sum \\frac{1}{n} = \\infty$, so it does NOT converge absolutely. **(FALSE)**",
-        "**Prove (D):** Assume $\\sum |a_n| < \\infty$. Then $|a_n| \\to 0$, so there exists $N$ such that $|a_n| < 1$ for all $n \\ge N$. Using the standard inequality $0 \\le \\ln(1+u) \\le u$ for $u \\ge 0$, we get $0 \\le \\ln(1 + a_n^4) \\le a_n^4 = |a_n|^4 \\le |a_n|$ for all $n \\ge N$. By DCT, $\\sum \\ln(1+a_n^4)$ converges. **(TRUE)**"
+        "**Prove (D) — bound:** Assume $\\sum |a_n| < \\infty$. Then $|a_n| \\to 0$, so $|a_n| < 1$ for all $n \\ge N$.",
+        "**Prove (D) — DCT:** Using $0 \\le \\ln(1+u) \\le u$ for $u \\ge 0$, we obtain $0 \\le \\ln(1 + a_n^4) \\le a_n^4 = |a_n|^4 \\le |a_n|$ for $n \\ge N$. By DCT, $\\sum \\ln(1+a_n^4)$ converges. **(TRUE)**"
       ],
       "alternativeApproaches": [
         {
@@ -6375,9 +6405,10 @@
           "sketch": "Since $a_n \\to 0$, $\\frac{\\ln(1+a_n^4)}{a_n^4} \\to 1$, so $\\sum \\ln(1+a_n^4)$ behaves like $\\sum a_n^4$, which is $\\le \\sum |a_n| < \\infty$."
         }
       ],
-      "commonMistake": "Assuming $\\sum a_n < \\infty \\implies \\sum a_n^2 < \\infty$: That is TRUE only when $a_n \\ge 0$; for signed series, conditional convergence breaks it immediately!",
+      "commonMistake": "Assuming $\\sum a_n < \\infty \\implies \\sum a_n^2 < \\infty$: That is TRUE only when $a_n \\ge 0$; for signed series, conditional convergence breaks it immediately! Overlooking the *absolute* convergence hypothesis in (D): Only $\\sum |a_n| < \\infty$ guarantees $|a_n|^4 \\le |a_n|$ directly via DCT without extra assumptions on the sign of $a_n$.",
       "commonMistakePoints": [
-        "**Assuming $\\sum a_n < \\infty \\implies \\sum a_n^2 < \\infty$:** That is TRUE only when $a_n \\ge 0$; for signed series, conditional convergence breaks it immediately!"
+        "**Assuming $\\sum a_n < \\infty \\implies \\sum a_n^2 < \\infty$:** That is TRUE only when $a_n \\ge 0$; for signed series, conditional convergence breaks it immediately!",
+        "**Overlooking the *absolute* convergence hypothesis in (D):** Only $\\sum |a_n| < \\infty$ guarantees $|a_n|^4 \\le |a_n|$ directly via DCT without extra assumptions on the sign of $a_n$."
       ],
       "spotItFast": "\\\"Given $\\sum a_n$ converges, which statement is ALWAYS TRUE / FALSE?\\\"",
       "patternShortcut": "AM–GM $\\sqrt{a_n a_{n+1}} \\le \\frac{a_n+a_{n+1}}{2}$; CS $\\sum \\frac{\\sqrt{a_n}}{n^p}$ ($p > \\frac{1}{2}$); test $a_n = \\frac{1}{n(\\ln n)^2}$.",
@@ -6515,9 +6546,10 @@
           "sketch": "Plug $|a_n| = n^{-2}$: $\\ln(1 + n^{-4/3}) \\sim n^{-4/3}$ (converges!), instantly eliminating (B), (C), and (D) without any proof!"
         }
       ],
-      "commonMistake": "Reversing the power inequality on $(0,1)$: Thinking $|a_n|^{2/3} < |a_n|$ instead of $|a_n| < |a_n|^{2/3}$. Test $t = 0.001$ if unsure!",
+      "commonMistake": "Reversing the power inequality on $(0,1)$: Thinking $|a_n|^{2/3} < |a_n|$ instead of $|a_n| < |a_n|^{2/3}$. Test $t = 0.001$ if unsure! Applying LCT before verifying $|a_n| \\to 0$: You must first use the $n$th term test on $\\sum \\ln(1+|a_n|^{2/3})$ to conclude $|a_n|^{2/3} \\to 0$ before invoking $\\frac{\\ln(1+u)}{u} \\to 1$.",
       "commonMistakePoints": [
-        "**Reversing the power inequality on $(0,1)$:** Thinking $|a_n|^{2/3} < |a_n|$ instead of $|a_n| < |a_n|^{2/3}$. Test $t = 0.001$ if unsure!"
+        "**Reversing the power inequality on $(0,1)$:** Thinking $|a_n|^{2/3} < |a_n|$ instead of $|a_n| < |a_n|^{2/3}$. Test $t = 0.001$ if unsure!",
+        "**Applying LCT before verifying $|a_n| \\to 0$:** You must first use the $n$th term test on $\\sum \\ln(1+|a_n|^{2/3})$ to conclude $|a_n|^{2/3} \\to 0$ before invoking $\\frac{\\ln(1+u)}{u} \\to 1$."
       ],
       "spotItFast": "\\\"Given $\\sum a_n$ converges, which statement is ALWAYS TRUE / FALSE?\\\"",
       "patternShortcut": "AM–GM $\\sqrt{a_n a_{n+1}} \\le \\frac{a_n+a_{n+1}}{2}$; CS $\\sum \\frac{\\sqrt{a_n}}{n^p}$ ($p > \\frac{1}{2}$); test $a_n = \\frac{1}{n(\\ln n)^2}$.",
@@ -6573,8 +6605,10 @@
       "standardSteps": [
         "**Check (A):** If $\\sum \\frac{a_{n+1}}{a_n}$ converges, its $n$th term tends to $0$: $\\lim \\frac{a_{n+1}}{a_n} = 0 < 1$. By D'Alembert's ratio test (since $a_n > 0$), $\\sum a_n$ converges. **(TRUE)**",
         "**Check (B):** If $\\sum a_n^{1/n}$ converges, then $\\lim a_n^{1/n} = 0 < 1$. By Cauchy's $n$th root test, $\\sum a_n$ converges. **(TRUE)**",
-        "**Check (D):** Assume $\\sum a_n < \\infty$ and $a_n$ is non-increasing. For any $n$, $0 < n a_{2n} = \\underbrace{a_{2n}+\\dots+a_{2n}}_{n\\text{ times}} \\le a_{n+1} + \\dots + a_{2n} = S_{2n} - S_n \\to 0$ (since $\\{S_n\\}$ is Cauchy). Thus $2n a_{2n} \\to 0$, and similarly $(2n+1)a_{2n+1} \\le \\frac{2n+1}{2n}(2n a_{2n}) \\to 0$. Hence $n a_n \\to 0$. **(TRUE)**",
-        "**Disprove (C):** Define $a_n = \\frac{1}{k^2}$ if $n = k^3$ ($k \\in \\mathbb{N}$), and $a_n = \\frac{1}{n^2}$ otherwise. Since $\\sum_{k=1}^\\infty \\frac{1}{k^2} = \\frac{\\pi^2}{6} < \\infty$, the series $\\sum_{n=1}^\\infty a_n$ converges (bounded above by $\\sum \\frac{1}{n^2} + \\sum \\frac{1}{k^2} = \\frac{\\pi^2}{3}$). However, along the subsequence $n = k^3$, we have $n a_n = k^3 \\cdot \\frac{1}{k^2} = k \\to \\infty$, so $n a_n \\not\\to 0$. **(FALSE)**"
+        "**Check (D) — even indices:** Assume $\\sum a_n < \\infty$ and $a_n \\downarrow 0$. Then $0 < n a_{2n} \\le a_{n+1} + \\dots + a_{2n} = S_{2n} - S_n \\to 0$ (since $\\{S_n\\}$ is Cauchy), so $2n a_{2n} \\to 0$.",
+        "**Check (D) — odd indices:** Similarly, $0 < (2n+1)a_{2n+1} \\le \\frac{2n+1}{2n}(2n a_{2n}) \\to 0$. Combining both subsequences gives $n a_n \\to 0$. **(TRUE)**",
+        "**Disprove (C) — define spikes:** Set $a_n = \\frac{1}{k^2}$ if $n = k^3$ ($k \\in \\mathbb{N}$), and $a_n = \\frac{1}{n^2}$ otherwise.",
+        "**Disprove (C) — verify:** Then $\\sum a_n \\le \\sum \\frac{1}{n^2} + \\sum \\frac{1}{k^2} = \\frac{\\pi^2}{3} < \\infty$, yet along $n = k^3$ we get $n a_n = k^3 \\cdot \\frac{1}{k^2} = k \\to \\infty$. **(FALSE)**"
       ],
       "alternativeApproaches": [
         {
@@ -7057,7 +7091,7 @@
         "**Guessing $3S - 4T = 0$ just from seeing denominators $3$ and $4$.**"
       ],
       "spotItFast": "$\\sum \\frac{x^n}{n(n+1)}$, $\\sum n^2 x^n$, $\\sum \\frac{(-1)^{k-1}}{k} x^k$, or $\\sum \\frac{(-1)^n x^{2n+1}}{2n+1}$.",
-      "patternShortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + Abel at endpoints.",
+      "patternShortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + endpoint convergence check.",
       "patternTrap": "Checking endpoint validity ($x=1$ vs $x=-1$); dropping the $+1$ or extra $x$ factor after integrating/differentiating.",
       "patternTraps": [
         "**Sign slip on $-\\ln(1-x)$:** Remember $\\sum_{k=1}^\\infty \\frac{y^k}{k} = -\\ln(1-y)$ is **positive** for $0 < y < 1$ (e.g., $-\\ln(3/4) = \\ln(4/3)$).",
@@ -7117,7 +7151,7 @@
         "**Sign error on $\\ln(2/3) < 0$:** Adding $+0.8109$ gives $1.81$ (way too large — the very first term is only $0.1667$!)."
       ],
       "spotItFast": "$\\sum \\frac{x^n}{n(n+1)}$, $\\sum n^2 x^n$, $\\sum \\frac{(-1)^{k-1}}{k} x^k$, or $\\sum \\frac{(-1)^n x^{2n+1}}{2n+1}$.",
-      "patternShortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + Abel at endpoints.",
+      "patternShortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + endpoint convergence check.",
       "patternTrap": "Checking endpoint validity ($x=1$ vs $x=-1$); dropping the $+1$ or extra $x$ factor after integrating/differentiating.",
       "patternTraps": [
         "**Sign slip on $-\\ln(1-x)$:** Remember $\\sum_{k=1}^\\infty \\frac{y^k}{k} = -\\ln(1-y)$ is **positive** for $0 < y < 1$ (e.g., $-\\ln(3/4) = \\ln(4/3)$).",
@@ -7177,7 +7211,7 @@
         "**Using $\\frac{x}{(1-x)^3} = 4$ (missing the $(1+x)$ factor from the quotient rule).**"
       ],
       "spotItFast": "$\\sum \\frac{x^n}{n(n+1)}$, $\\sum n^2 x^n$, $\\sum \\frac{(-1)^{k-1}}{k} x^k$, or $\\sum \\frac{(-1)^n x^{2n+1}}{2n+1}$.",
-      "patternShortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + Abel at endpoints.",
+      "patternShortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + endpoint convergence check.",
       "patternTrap": "Checking endpoint validity ($x=1$ vs $x=-1$); dropping the $+1$ or extra $x$ factor after integrating/differentiating.",
       "patternTraps": [
         "**Sign slip on $-\\ln(1-x)$:** Remember $\\sum_{k=1}^\\infty \\frac{y^k}{k} = -\\ln(1-y)$ is **positive** for $0 < y < 1$ (e.g., $-\\ln(3/4) = \\ln(4/3)$).",
@@ -7220,23 +7254,23 @@
       "answer": {
         "mcq": "A"
       },
-      "solution": "Integrate $\\frac{1}{1+t^2} = \\sum_{n=0}^\\infty (-1)^n t^{2n}$ from $0$ to $x$: $g(x) = \\tan^{-1} x$ for $|x| < 1$. Test endpoints $x = \\pm 1$: $\\sum_{n=0}^\\infty \\frac{(-1)^n}{2n+1}$ converges by Leibniz's test ($\\frac{1}{2n+1} \\downarrow 0$). By Abel's continuity theorem, $g(1) = \\lim_{x\\to 1^-}\\tan^{-1} x = \\frac{\\pi}{4}$ and $g(-1) = -\\frac{\\pi}{4}$. Therefore $g(x) = \\tan^{-1} x$ on all of $[-1, 1]$ $\\implies$ (A).",
+      "solution": "Integrate $\\frac{1}{1+t^2} = \\sum_{n=0}^N (-1)^n t^{2n} + \\frac{(-1)^{N+1} t^{2N+2}}{1+t^2}$ from $0$ to $x$: remainder $\\left|\\int_0^x \\frac{t^{2N+2}}{1+t^2}\\,dt\\right| \\le \\frac{|x|^{2N+3}}{2N+3} \\to 0$ for all $x \\in [-1, 1]$! Hence $g(x) = \\int_0^x \\frac{dt}{1+t^2} = \\tan^{-1} x$ on $[-1, 1]$ (at $x = \\pm 1$, error $\\le \\frac{1}{2N+3} \\to 0$). Answer: (A).",
       "fastSteps": [
-        "Integrate $\\frac{1}{1+t^2} = \\sum_{n=0}^\\infty (-1)^n t^{2n}$ from $0$ to $x$: $g(x) = \\tan^{-1} x$ for $|x| < 1$.",
-        "Test endpoints $x = \\pm 1$: $\\sum_{n=0}^\\infty \\frac{(-1)^n}{2n+1}$ converges by Leibniz's test ($\\frac{1}{2n+1} \\downarrow 0$).",
-        "By Abel's continuity theorem, $g(1) = \\lim_{x\\to 1^-}\\tan^{-1} x = \\frac{\\pi}{4}$ and $g(-1) = -\\frac{\\pi}{4}$.",
-        "Therefore $g(x) = \\tan^{-1} x$ on all of **$[-1, 1]$** $\\implies$ **(A)**."
+        "Integrate $\\frac{1}{1+t^2} = \\sum_{n=0}^N (-1)^n t^{2n} + \\frac{(-1)^{N+1} t^{2N+2}}{1+t^2}$ from $0$ to $x$: remainder $\\left|\\int_0^x \\frac{t^{2N+2}}{1+t^2}\\,dt\\right| \\le \\frac{|x|^{2N+3}}{2N+3} \\to 0$ for **all** $x \\in [-1, 1]$!",
+        "Hence $g(x) = \\int_0^x \\frac{dt}{1+t^2} = \\tan^{-1} x$ on **$[-1, 1]$** (at $x = \\pm 1$, error $\\le \\frac{1}{2N+3} \\to 0$).",
+        "Answer: **(A)**."
       ],
       "standardSteps": [
         "**Find the open interval of convergence:** Apply the root test to $u_n = \\frac{(-1)^n x^{2n+1}}{2n+1}$: $|u_n|^{1/n} = \\frac{|x|^2 |x|^{1/n}}{(2n+1)^{1/n}} \\to |x|^2$ (for $x \\ne 0$). Thus $L(x) < 1 \\iff |x| < 1$ (so $R = 1$, ruling out (C)).",
         "**Sum the series for $|x| < 1$:** Start with $\\frac{1}{1+t^2} = \\sum_{n=0}^\\infty (-1)^n t^{2n}$ for $|t| < 1$. Integrating term by term from $0$ to $x$ yields $\\tan^{-1} x = \\sum_{n=0}^\\infty \\frac{(-1)^n x^{2n+1}}{2n+1} = g(x)$ (rules out (D)).",
         "**Check endpoints $x = 1$ and $x = -1$:** At $x = 1$, $g(1) = \\sum_{n=0}^\\infty \\frac{(-1)^n}{2n+1} = 1 - \\frac{1}{3} + \\frac{1}{5} - \\dots$. Since $\\frac{1}{2n+1} > 0$ strictly decreases to $0$, this converges by Leibniz's test (rules out (B)). At $x = -1$, $g(-1) = -g(1)$ also converges.",
-        "**Identify the endpoint sum:** By Abel's continuity theorem (since $g$ converges at $x = \\pm 1$), $g(1) = \\lim_{x\\to 1^-} \\tan^{-1} x = \\frac{\\pi}{4}$ and $g(-1) = -\\frac{\\pi}{4}$. Thus **(A)** is TRUE."
+        "**Identify the endpoint sum directly (no extra theorem needed):** Using the finite geometric identity $\\frac{1}{1+t^2} = \\sum_{n=0}^N (-1)^n t^{2n} + \\frac{(-1)^{N+1} t^{2N+2}}{1+t^2}$ and integrating on $[0, x]$ gives $\\tan^{-1} x - S_N(x) = (-1)^{N+1}\\int_0^x \\frac{t^{2N+2}}{1+t^2}\\,dt$.",
+        "**Bound the remainder on $[-1,1]$:** Since $\\frac{1}{1+t^2} \\le 1$, we have $\\left|\\tan^{-1} x - S_N(x)\\right| \\le \\int_0^{|x|} t^{2N+2}\\,dt = \\frac{|x|^{2N+3}}{2N+3} \\le \\frac{1}{2N+3} \\to 0$ for every $x \\in [-1,1]$. Hence $g(x) = \\tan^{-1} x$ on all of $[-1,1]$, so **(A)** is TRUE."
       ],
       "alternativeApproaches": [
         {
-          "title": "Exact remainder proof without quoting Abel's theorem",
-          "sketch": "Integrate $\\frac{1}{1+t^2} = 1 - t^2 + \\dots + (-1)^N t^{2N} + \\frac{(-1)^{N+1} t^{2N+2}}{1+t^2}$ on $[0,1]$: the error satisfies $\\left|\\int_0^1 \\frac{t^{2N+2}}{1+t^2}\\,dt\\right| \\le \\int_0^1 t^{2N+2}\\,dt = \\frac{1}{2N+3} \\to 0$, proving directly that $g(1) = \\int_0^1 \\frac{dt}{1+t^2} = \\frac{\\pi}{4}$!"
+          "title": "Leibniz test for endpoint convergence at $x = \\pm 1$",
+          "sketch": "At $x = 1$, $g(1) = \\sum_{n=0}^\\infty \\frac{(-1)^n}{2n+1}$ converges by Leibniz's test (and $g(-1) = -g(1)$), ruling out (B) immediately even before bounding the integral remainder."
         }
       ],
       "commonMistake": "Rejecting $x = 1$ because the geometric series $\\frac{1}{1+t^2}$ diverges at $t = 1$ (option B): Term-by-term integration introduces $\\frac{1}{2n+1}$, which *creates* conditional convergence at both endpoints! Confusing $\\tan^{-1} x$ with its derivative $\\frac{1}{1+x^2}$ (option D).",
@@ -7245,7 +7279,7 @@
         "**Confusing $\\tan^{-1} x$ with its derivative $\\frac{1}{1+x^2}$ (option D).**"
       ],
       "spotItFast": "$\\sum \\frac{x^n}{n(n+1)}$, $\\sum n^2 x^n$, $\\sum \\frac{(-1)^{k-1}}{k} x^k$, or $\\sum \\frac{(-1)^n x^{2n+1}}{2n+1}$.",
-      "patternShortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + Abel at endpoints.",
+      "patternShortcut": "Differentiate/integrate GP $\\frac{1}{1-x}$; substitute into $\\ln(1+x), e^x, \\tan^{-1} x$ + endpoint convergence check.",
       "patternTrap": "Checking endpoint validity ($x=1$ vs $x=-1$); dropping the $+1$ or extra $x$ factor after integrating/differentiating.",
       "patternTraps": [
         "**Sign slip on $-\\ln(1-x)$:** Remember $\\sum_{k=1}^\\infty \\frac{y^k}{k} = -\\ln(1-y)$ is **positive** for $0 < y < 1$ (e.g., $-\\ln(3/4) = \\ln(4/3)$).",

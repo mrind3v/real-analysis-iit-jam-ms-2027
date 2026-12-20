@@ -99,7 +99,6 @@ export interface UnitDataset {
     shortTitle: string;
     exam: string;
     syllabusChecklist: string[];
-    conventions?: string;
     criticalGapCard?: CriticalGapCard;
     pyqErrata: string[];
     underRepresentedSummary: Array<{

@@ -28,19 +28,26 @@ function checkText(label, text) {
   }
 }
 
-if (dataset.unit.conventions) {
-  checkText('conventions', dataset.unit.conventions);
-}
 if (dataset.unit.criticalGapCard) {
   checkText('gap.statement', dataset.unit.criticalGapCard.statement);
   checkText('gap.spotItFast', dataset.unit.criticalGapCard.spotItFast);
   checkText('gap.trap', dataset.unit.criticalGapCard.trap);
   dataset.unit.criticalGapCard.benchmarks.forEach((b, i) => checkText(`gap.bench.${i}`, b));
 }
+if (Array.isArray(dataset.unit.underRepresentedSummary)) {
+  dataset.unit.underRepresentedSummary.forEach((item, i) => {
+    checkText(`underRep.${i}.area`, item.area);
+    checkText(`underRep.${i}.riskReason`, item.riskReason);
+  });
+}
 dataset.unit.pyqErrata.forEach((e, i) => checkText(`errata.${i}`, e));
 
 const qualityErrors = [];
 const badTextPattern = /\b(wait\s*[—–-]|todo|placeholder)\b/i;
+
+if ('conventions' in dataset.unit) {
+  qualityErrors.push('dataset.unit.conventions must be removed');
+}
 
 function checkTextQuality(label, text) {
   if (!text) return;
@@ -113,6 +120,9 @@ for (const q of dataset.problems) {
     q.standardSteps.forEach((s, i) => {
       checkText(`${q.id}.std.${i}`, s);
       checkTextQuality(`${q.id}.std.${i}`, s);
+      if (s.length > 340) {
+        qualityErrors.push(`[${q.id}.std.${i}] Exceeds 340 chars (${s.length}): ${s.slice(0, 100)}`);
+      }
     });
   }
   if (!Array.isArray(q.alternativeApproaches) || q.alternativeApproaches.length < 1) {
@@ -125,8 +135,8 @@ for (const q of dataset.problems) {
       checkTextQuality(`${q.id}.alt.${i}.sketch`, a.sketch);
     });
   }
-  if (!Array.isArray(q.commonMistakePoints) || q.commonMistakePoints.length < 1) {
-    qualityErrors.push(`[${q.id}] commonMistakePoints must have >= 1 item`);
+  if (!Array.isArray(q.commonMistakePoints) || q.commonMistakePoints.length < 2) {
+    qualityErrors.push(`[${q.id}] commonMistakePoints must have >= 2 items`);
   } else {
     q.commonMistakePoints.forEach((s, i) => {
       checkText(`${q.id}.mistakePt.${i}`, s);
