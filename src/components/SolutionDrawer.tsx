@@ -1,0 +1,305 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  Bookmark,
+  CheckCircle2,
+  Lightbulb,
+  Sparkles,
+  Trash2,
+  X,
+} from 'lucide-react';
+import type {
+  AttemptRecord,
+  ErrorCategory,
+  MistakeLogEntry,
+  Problem,
+} from '../types/trainer';
+import { formatAnswerSummary, formatScore } from '../utils/grading';
+import { MathText } from './MathText';
+
+const ERROR_CATEGORIES: ErrorCategory[] = [
+  'Conceptual Gap',
+  'Boundary / Edge-Case Trap',
+  'Sign / Algebra Slip',
+  'Misread Prompt',
+  'Wrong Test Chosen',
+  'Rounding / Arithmetic',
+  'Time Pressure',
+];
+
+interface SolutionDrawerProps {
+  open: boolean;
+  onClose: () => void;
+  problem: Problem | null;
+  attempt?: AttemptRecord;
+  mistake?: MistakeLogEntry;
+  isBookmarked: boolean;
+  onToggleBookmark: (problemId: string) => void;
+  onSaveMistake: (
+    problem: Problem,
+    errorType: ErrorCategory,
+    note: string,
+    resolved: boolean
+  ) => void;
+  onDeleteMistake: (problemId: string) => void;
+}
+
+export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
+  open,
+  onClose,
+  problem,
+  attempt,
+  mistake,
+  isBookmarked,
+  onToggleBookmark,
+  onSaveMistake,
+  onDeleteMistake,
+}) => {
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const pressedOutsideRef = useRef(false);
+
+  const [errorType, setErrorType] = useState<ErrorCategory>('Boundary / Edge-Case Trap');
+  const [note, setNote] = useState('');
+  const [resolved, setResolved] = useState(false);
+  const [savedFeedback, setSavedFeedback] = useState('');
+
+  useEffect(() => {
+    if (problem) {
+      setErrorType(mistake?.errorType ?? 'Boundary / Edge-Case Trap');
+      setNote(mistake?.note ?? '');
+      setResolved(mistake?.resolved ?? false);
+      setSavedFeedback('');
+    }
+  }, [problem?.id, mistake?.updatedAt]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (open && !dialog.open) {
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+
+  // Light-dismiss fallback for browsers without <dialog closedby="any">
+  const handlePointerDown = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const r = dialog.getBoundingClientRect();
+    const outside =
+      e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    pressedOutsideRef.current = outside;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const dialog = dialogRef.current;
+    if (!dialog || !pressedOutsideRef.current) return;
+    const r = dialog.getBoundingClientRect();
+    const outside =
+      e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    pressedOutsideRef.current = false;
+    if (outside) dialog.close();
+  };
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!problem) return;
+    onSaveMistake(problem, errorType, note.trim(), resolved);
+    setSavedFeedback('Saved to persistent Mistake Log.');
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="revision-drawer"
+      aria-labelledby="drawer-heading"
+      onClose={() => {
+        if (dialogRef.current) dialogRef.current.returnValue = '';
+        onClose();
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      {...({ closedby: 'any' } as Record<string, string>)}
+    >
+      {problem && (
+        <div className="drawer-inner">
+          <div className="drawer-header">
+            <div>
+              <h1 id="drawer-heading" className="drawer-title">
+                Q{problem.num} Revision Drawer
+              </h1>
+              <div className="drawer-tags">
+                <span className="pill pill-pattern">{problem.patternId}</span>
+                <span className={`pill pill-format-${problem.format.toLowerCase()}`}>
+                  {problem.format}
+                </span>
+                <span className="pill">{problem.difficulty}</span>
+                {problem.isHybrid && <span className="pill pill-hybrid">Hybrid/Twist</span>}
+              </div>
+            </div>
+            <div className="drawer-header-actions">
+              <button
+                type="button"
+                className={`icon-btn ${isBookmarked ? 'is-bookmarked' : ''}`}
+                onClick={() => onToggleBookmark(problem.id)}
+                aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark question'}
+                title={isBookmarked ? 'Bookmarked' : 'Bookmark'}
+              >
+                <Bookmark size={18} fill={isBookmarked ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => dialogRef.current?.close()}
+                aria-label="Close revision drawer"
+                autoFocus
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="drawer-body">
+            <div className="drawer-answer-banner">
+              <div>
+                <span className="banner-label">Official Answer Key</span>
+                <div className="banner-answer">{formatAnswerSummary(problem)}</div>
+                {problem.answer.nat && (
+                  <div className="banner-sub">
+                    <MathText text={problem.answer.nat.exactNote} />
+                  </div>
+                )}
+              </div>
+              {attempt && (
+                <div className={`verdict-chip ${attempt.isCorrect ? 'is-ok' : 'is-bad'}`}>
+                  {attempt.isCorrect ? (
+                    <>
+                      <CheckCircle2 size={15} aria-hidden="true" /> Correct (+{formatScore(attempt.marksAwarded)})
+                    </>
+                  ) : (
+                    <>
+                      <AlertTriangle size={15} aria-hidden="true" /> Incorrect ({formatScore(attempt.marksAwarded)})
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <section className="accordion" aria-label="Revision details">
+              <details open className="drawer-details">
+                <summary className="drawer-summary">
+                  <Lightbulb size={16} aria-hidden="true" />
+                  <span>Fast Exam-Hall Micro-Solution</span>
+                </summary>
+                <div className="drawer-details-content">
+                  <MathText text={problem.solution} as="p" />
+                </div>
+              </details>
+
+              <details open className="drawer-details">
+                <summary className="drawer-summary">
+                  <Sparkles size={16} aria-hidden="true" />
+                  <span>Spot It Fast Cue &amp; Short-Notes Shortcut ({problem.patternId})</span>
+                </summary>
+                <div className="drawer-details-content">
+                  <div className="cue-block">
+                    <strong>Spot It Fast:</strong> <MathText text={problem.spotItFast} />
+                  </div>
+                  <div className="cue-block">
+                    <strong>Shortcut / Theorem:</strong> <MathText text={problem.patternShortcut} />
+                  </div>
+                </div>
+              </details>
+
+              <details open className="drawer-details is-trap">
+                <summary className="drawer-summary">
+                  <AlertTriangle size={16} aria-hidden="true" />
+                  <span>Common Mistake &amp; Pattern Trap</span>
+                </summary>
+                <div className="drawer-details-content">
+                  <div className="cue-block">
+                    <strong>This Question:</strong> <MathText text={problem.commonMistake} />
+                  </div>
+                  <div className="cue-block">
+                    <strong>Pattern-Wide Trap ({problem.patternId}):</strong>{' '}
+                    <MathText text={problem.patternTrap} />
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <form className="mistake-form" onSubmit={handleSave} aria-labelledby="mistake-form-title">
+              <div className="mistake-form-head">
+                <h2 id="mistake-form-title">Persistent Mistake Log</h2>
+                {mistake && (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm text-danger"
+                    onClick={() => {
+                      onDeleteMistake(problem.id);
+                      setNote('');
+                      setResolved(false);
+                      setSavedFeedback('Removed from Mistake Log.');
+                    }}
+                  >
+                    <Trash2 size={14} aria-hidden="true" /> Remove
+                  </button>
+                )}
+              </div>
+
+              <div className="field">
+                <label htmlFor="mistake-category">Error Category</label>
+                <select
+                  id="mistake-category"
+                  name="errorType"
+                  value={errorType}
+                  onChange={(e) => setErrorType(e.target.value as ErrorCategory)}
+                >
+                  {ERROR_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="field">
+                <label htmlFor="mistake-note">Personal Revision Note</label>
+                <textarea
+                  id="mistake-note"
+                  name="note"
+                  rows={3}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="Write the exact cue you missed or what to check next time..."
+                />
+              </div>
+
+              <label className="checkbox-inline">
+                <input
+                  type="checkbox"
+                  checked={resolved}
+                  onChange={(e) => setResolved(e.target.checked)}
+                />
+                <span>Mark as resolved / mastered</span>
+              </label>
+
+              <div className="mistake-form-actions">
+                <button type="submit" className="btn btn-primary">
+                  {mistake ? 'Update Mistake Log' : 'Save to Mistake Log'}
+                </button>
+                {savedFeedback && (
+                  <span role="status" aria-live="polite" className="save-status">
+                    {savedFeedback}
+                  </span>
+                )}
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+};

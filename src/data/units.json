@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sequence-and-series",
+    "code": "SEC-1",
+    "title": "Sequence and Series of Real Numbers",
+    "shortTitle": "Sequence & Series",
+    "exam": "IIT JAM MS 2027",
+    "problemCount": 100,
+    "dataFile": "problems.json"
+  }
+]
