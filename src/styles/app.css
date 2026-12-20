@@ -812,22 +812,104 @@ code {
 .result-mistake { color: var(--bad); margin-bottom: 0; }
 
 /* Readable multi-line math lists & alternative approaches */
-.step-list, .cue-list, .trap-list {
+.step-list {
+  list-style: none;
   margin: 0;
-  padding-left: 1.35rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  line-height: 1.75;
 }
-.step-list li, .cue-list li, .trap-list li {
-  padding-left: 0.15rem;
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.step-num {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin-top: 0.22rem;
+}
+.step-body {
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
+  line-height: 1.72;
 }
-.trap-list { color: var(--text); }
-.trap-list li::marker { color: var(--bad); }
-.step-list li::marker { color: var(--primary); font-weight: 700; }
-.cue-list li::marker { color: var(--primary); }
+
+.readable-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.readable-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.readable-item::before {
+  content: '';
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  margin-top: 0.62rem;
+}
+.readable-list.is-trap-list .readable-item {
+  border-color: var(--bad-border);
+}
+.readable-list.is-trap-list .readable-item::before {
+  background: var(--bad);
+}
+.list-item-body {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  line-height: 1.72;
+}
+
+.math-block-line {
+  display: block;
+  margin: 0.4rem 0;
+  padding: 0.42rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-width: 100%;
+}
+.math-block-inner {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.math-block-punct {
+  margin-left: 0.08rem;
+}
 
 .approach-list {
   display: flex;

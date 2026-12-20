@@ -201,8 +201,11 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <div className="drawer-details-content">
                   <ol className="step-list">
                     {problem.fastSteps.map((step, i) => (
-                      <li key={i}>
-                        <MathText text={step} />
+                      <li key={i} className="step-item">
+                        <span className="step-num" aria-hidden="true">{i + 1}</span>
+                        <div className="step-body">
+                          <MathText text={step} breakLongEquations />
+                        </div>
                       </li>
                     ))}
                   </ol>
@@ -217,8 +220,11 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <div className="drawer-details-content">
                   <ol className="step-list">
                     {problem.standardSteps.map((step, i) => (
-                      <li key={i}>
-                        <MathText text={step} />
+                      <li key={i} className="step-item">
+                        <span className="step-num" aria-hidden="true">{i + 1}</span>
+                        <div className="step-body">
+                          <MathText text={step} breakLongEquations />
+                        </div>
                       </li>
                     ))}
                   </ol>
@@ -254,10 +260,12 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <div className="drawer-details-content">
                   <div className="drawer-subsection">
                     <h3 className="drawer-subtitle">How to Spot It Fast</h3>
-                    <ul className="cue-list">
+                    <ul className="readable-list">
                       {(pattern?.spotItFastPoints ?? [problem.spotItFast]).map((pt, i) => (
-                        <li key={i}>
-                          <MathText text={pt} />
+                        <li key={i} className="readable-item">
+                          <div className="list-item-body">
+                            <MathText text={pt} />
+                          </div>
                         </li>
                       ))}
                     </ul>
@@ -266,8 +274,11 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                     <h3 className="drawer-subtitle">Pattern Shortcuts &amp; Playbook</h3>
                     <ol className="step-list">
                       {(pattern?.playbookSteps ?? [problem.patternShortcut]).map((step, i) => (
-                        <li key={i}>
-                          <MathText text={step} />
+                        <li key={i} className="step-item">
+                          <span className="step-num" aria-hidden="true">{i + 1}</span>
+                          <div className="step-body">
+                            <MathText text={step} />
+                          </div>
                         </li>
                       ))}
                     </ol>
@@ -283,10 +294,12 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <div className="drawer-details-content">
                   <div className="drawer-subsection">
                     <h3 className="drawer-subtitle is-trap-label">Mistakes on This Question</h3>
-                    <ul className="trap-list">
+                    <ul className="readable-list is-trap-list">
                       {problem.commonMistakePoints.map((pt, i) => (
-                        <li key={i}>
-                          <MathText text={pt} />
+                        <li key={i} className="readable-item">
+                          <div className="list-item-body">
+                            <MathText text={pt} />
+                          </div>
                         </li>
                       ))}
                     </ul>
@@ -295,10 +308,12 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                     <h3 className="drawer-subtitle is-trap-label">
                       Pattern-Wide Traps ({problem.patternId})
                     </h3>
-                    <ul className="trap-list">
+                    <ul className="readable-list is-trap-list">
                       {(pattern?.trapsList ?? problem.patternTraps).map((trap, i) => (
-                        <li key={i}>
-                          <MathText text={trap} />
+                        <li key={i} className="readable-item">
+                          <div className="list-item-body">
+                            <MathText text={trap} />
+                          </div>
                         </li>
                       ))}
                     </ul>

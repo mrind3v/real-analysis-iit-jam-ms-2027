@@ -572,18 +572,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       <div className="result-section-label">Fast Exam-Hall Solution</div>
                       <ol className="step-list">
                         {activeProblem.fastSteps.map((step, i) => (
-                          <li key={i}>
-                            <MathText text={step} />
+                          <li key={i} className="step-item">
+                            <span className="step-num" aria-hidden="true">{i + 1}</span>
+                            <div className="step-body">
+                              <MathText text={step} breakLongEquations />
+                            </div>
                           </li>
                         ))}
                       </ol>
                     </div>
                     <div className="result-section is-mistake-section">
                       <div className="result-section-label is-trap-label">Common Mistakes to Avoid</div>
-                      <ul className="trap-list">
+                      <ul className="readable-list is-trap-list">
                         {activeProblem.commonMistakePoints.map((pt, i) => (
-                          <li key={i}>
-                            <MathText text={pt} />
+                          <li key={i} className="readable-item">
+                            <div className="list-item-body">
+                              <MathText text={pt} />
+                            </div>
                           </li>
                         ))}
                       </ul>

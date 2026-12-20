@@ -85,10 +85,12 @@ export const AuditView: React.FC<AuditViewProps> = ({ dataset, onPracticePattern
           </div>
           <div className="audit-section">
             <h3 className="audit-section-title">Key Benchmark Results</h3>
-            <ul className="cue-list">
+            <ul className="readable-list">
               {gap.benchmarks.map((b, i) => (
-                <li key={i}>
-                  <MathText text={b} />
+                <li key={i} className="readable-item">
+                  <div className="list-item-body">
+                    <MathText text={b} />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -268,10 +270,12 @@ export const AuditView: React.FC<AuditViewProps> = ({ dataset, onPracticePattern
                         <Sparkles size={15} aria-hidden="true" />
                         <span>How to Spot It Fast</span>
                       </h4>
-                      <ul className="cue-list">
+                      <ul className="readable-list">
                         {pat.spotItFastPoints.map((pt, i) => (
-                          <li key={i}>
-                            <MathText text={pt} />
+                          <li key={i} className="readable-item">
+                            <div className="list-item-body">
+                              <MathText text={pt} />
+                            </div>
                           </li>
                         ))}
                       </ul>
@@ -284,8 +288,11 @@ export const AuditView: React.FC<AuditViewProps> = ({ dataset, onPracticePattern
                       </h4>
                       <ol className="step-list">
                         {pat.playbookSteps.map((step, i) => (
-                          <li key={i}>
-                            <MathText text={step} />
+                          <li key={i} className="step-item">
+                            <span className="step-num" aria-hidden="true">{i + 1}</span>
+                            <div className="step-body">
+                              <MathText text={step} />
+                            </div>
                           </li>
                         ))}
                       </ol>
@@ -296,10 +303,12 @@ export const AuditView: React.FC<AuditViewProps> = ({ dataset, onPracticePattern
                         <AlertTriangle size={15} aria-hidden="true" />
                         <span>Common Traps &amp; Edge Cases</span>
                       </h4>
-                      <ul className="trap-list">
+                      <ul className="readable-list is-trap-list">
                         {pat.trapsList.map((trap, i) => (
-                          <li key={i}>
-                            <MathText text={trap} />
+                          <li key={i} className="readable-item">
+                            <div className="list-item-body">
+                              <MathText text={trap} />
+                            </div>
                           </li>
                         ))}
                       </ul>
