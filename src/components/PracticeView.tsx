@@ -27,6 +27,7 @@ import {
   getNegativePenalty,
   gradeProblem,
 } from '../utils/grading';
+import { isButtonOrLink, isTextEntryElement, optionKeyFromEvent } from '../utils/keyboard';
 import { MathText } from './MathText';
 
 export type StatusFilter =
@@ -61,6 +62,7 @@ interface PracticeViewProps {
   onResetAttempt: (problemId: string) => void;
   onToggleBookmark: (problemId: string) => void;
   onOpenDrawer: (problemId: string) => void;
+  shortcutsDisabled: boolean;
 }
 
 export const PracticeView: React.FC<PracticeViewProps> = ({
@@ -78,6 +80,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   onResetAttempt,
   onToggleBookmark,
   onOpenDrawer,
+  shortcutsDisabled,
 }) => {
   const bookmarkSet = useMemo(() => new Set(bookmarks), [bookmarks]);
   const [draft, setDraft] = useState<UserResponse>({});
@@ -131,8 +134,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     }
   }, [activeProblem?.id]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitCurrentDraft = () => {
     if (!activeProblem) return;
     const res = gradeProblem(activeProblem, draft, negativeMarking);
     if (!res.isValid) {
@@ -142,6 +144,96 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setValidationMsg('');
     onCheckAttempt(activeProblem, res.normalizedResponse);
   };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitCurrentDraft();
+  };
+
+  useEffect(() => {
+    if (shortcutsDisabled || !activeProblem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+
+      const inText = isTextEntryElement(e.target);
+
+      if (e.key === 'Enter') {
+        // Inside NAT input the native <form onSubmit> already submits; skip double-fire.
+        if (!inText && !isButtonOrLink(e.target)) {
+          e.preventDefault();
+          submitCurrentDraft();
+        }
+        return;
+      }
+
+      if (inText) return;
+
+      const lower = e.key.toLowerCase();
+      if (lower === 'n' || e.key === 'ArrowRight') {
+        if (activeIndex < filteredProblems.length - 1) {
+          e.preventDefault();
+          onSelectProblem(filteredProblems[activeIndex + 1].id);
+        }
+        return;
+      }
+      if (lower === 'p' || e.key === 'ArrowLeft') {
+        if (activeIndex > 0) {
+          e.preventDefault();
+          onSelectProblem(filteredProblems[activeIndex - 1].id);
+        }
+        return;
+      }
+      if (lower === 's') {
+        e.preventDefault();
+        onOpenDrawer(activeProblem.id);
+        return;
+      }
+      if (lower === 'f') {
+        e.preventDefault();
+        onToggleBookmark(activeProblem.id);
+        return;
+      }
+      if (lower === 'c') {
+        e.preventDefault();
+        if (activeAttempt) onResetAttempt(activeProblem.id);
+        setDraft({});
+        setValidationMsg('');
+        return;
+      }
+
+      const optKey = optionKeyFromEvent(e);
+      if (optKey && activeProblem.format !== 'NAT') {
+        const exists = activeProblem.options.some((o) => o.key === optKey);
+        if (!exists) return;
+        e.preventDefault();
+        if (activeProblem.format === 'MCQ') {
+          setDraft({ mcq: optKey });
+        } else {
+          const current = draft.msq ?? [];
+          const next = current.includes(optKey)
+            ? current.filter((k) => k !== optKey)
+            : [...current, optKey];
+          setDraft({ msq: next });
+        }
+        setValidationMsg('');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    shortcutsDisabled,
+    activeProblem,
+    activeAttempt,
+    activeIndex,
+    filteredProblems,
+    draft,
+    negativeMarking,
+    onSelectProblem,
+    onOpenDrawer,
+    onToggleBookmark,
+    onResetAttempt,
+    onCheckAttempt,
+  ]);
 
   const resetFilters = () =>
     onFiltersChange({
@@ -366,7 +458,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   className={`icon-btn ${bookmarkSet.has(activeProblem.id) ? 'is-bookmarked' : ''}`}
                   onClick={() => onToggleBookmark(activeProblem.id)}
                   aria-label={bookmarkSet.has(activeProblem.id) ? 'Remove bookmark' : 'Bookmark question'}
-                  title={bookmarkSet.has(activeProblem.id) ? 'Bookmarked' : 'Bookmark'}
+                  title={bookmarkSet.has(activeProblem.id) ? 'Bookmarked (F)' : 'Bookmark (F)'}
                 >
                   <Bookmark
                     size={18}
@@ -499,7 +591,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
                 <div className="q-actions">
                   <button type="submit" className="btn btn-primary">
-                    {activeAttempt ? 'Re-check Answer' : 'Check Answer'}
+                    <span>{activeAttempt ? 'Re-check Answer' : 'Check Answer'}</span>
+                    <kbd className="kbd-hint">↵</kbd>
                   </button>
                   <button
                     type="button"
@@ -508,6 +601,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   >
                     <BookOpen size={16} aria-hidden="true" />
                     <span>Solution &amp; Revision Drawer</span>
+                    <kbd className="kbd-hint">S</kbd>
                   </button>
                   <button
                     type="button"
@@ -526,7 +620,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         setDraft({});
                       }}
                     >
-                      <RotateCcw size={14} aria-hidden="true" /> Clear
+                      <RotateCcw size={14} aria-hidden="true" /> Clear <kbd className="kbd-hint">C</kbd>
                     </button>
                   )}
                 </div>
@@ -614,7 +708,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   disabled={activeIndex === 0}
                   onClick={() => onSelectProblem(filteredProblems[activeIndex - 1].id)}
                 >
-                  <ChevronLeft size={16} aria-hidden="true" /> Previous
+                  <ChevronLeft size={16} aria-hidden="true" /> Previous <kbd className="kbd-hint">P</kbd>
                 </button>
                 <span className="q-nav-pos">
                   {activeIndex + 1} of {filteredProblems.length}
@@ -625,8 +719,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   disabled={activeIndex >= filteredProblems.length - 1}
                   onClick={() => onSelectProblem(filteredProblems[activeIndex + 1].id)}
                 >
-                  Next <ChevronRight size={16} aria-hidden="true" />
+                  Next <kbd className="kbd-hint">N</kbd> <ChevronRight size={16} aria-hidden="true" />
                 </button>
+              </div>
+              <div className="shortcut-strip" aria-label="Keyboard shortcut hints">
+                <span><kbd className="kbd-key">N</kbd> Next</span>
+                <span><kbd className="kbd-key">P</kbd> Prev</span>
+                <span><kbd className="kbd-key">1–4</kbd> Option</span>
+                <span><kbd className="kbd-key">↵</kbd> Check</span>
+                <span><kbd className="kbd-key">S</kbd> Solution</span>
+                <span><kbd className="kbd-key">F</kbd> Flag</span>
+                <span><kbd className="kbd-key">C</kbd> Clear</span>
+                <span><kbd className="kbd-key">?</kbd> All Shortcuts</span>
               </div>
             </article>
           )}

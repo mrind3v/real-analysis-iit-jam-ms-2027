@@ -183,4 +183,19 @@ export interface UnitProgressState {
   mockHistory: MockHistoryEntry[];
 }
 
+export type FullMockOrderMode = 'jam-sections' | 'pattern-order' | 'shuffled';
+
+export interface ActiveMockState {
+  label: string;
+  problemIds: string[];
+  startedAt: string;
+  remainingSec: number;
+  totalSec: number;
+  paused: boolean;
+  currentIdx: number;
+  responses: Record<string, UserResponse>;
+  markedForReview: string[];
+  isFullLength?: boolean;
+}
+
 export type AppMode = 'practice' | 'mock' | 'analytics' | 'mistakes' | 'audit';

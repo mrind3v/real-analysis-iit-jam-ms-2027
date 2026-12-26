@@ -18,6 +18,7 @@ import type {
   Problem,
 } from '../types/trainer';
 import { formatAnswerSummary, formatScore } from '../utils/grading';
+import { isTextEntryElement } from '../utils/keyboard';
 import { MathText } from './MathText';
 
 const ERROR_CATEGORIES: ErrorCategory[] = [
@@ -86,6 +87,20 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
     } else if (!open && dialog.open) {
       dialog.close();
     }
+  }, [open]);
+
+  // Allow pressing S outside text inputs to toggle the drawer closed.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+      if (e.key.toLowerCase() === 's' && !isTextEntryElement(e.target)) {
+        e.preventDefault();
+        dialogRef.current?.close();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
   // Light-dismiss fallback for browsers without <dialog closedby="any">

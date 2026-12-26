@@ -25,6 +25,8 @@ import { AnalyticsView } from './components/AnalyticsView';
 import { MistakeLogView } from './components/MistakeLogView';
 import { AuditView } from './components/AuditView';
 import { SolutionDrawer } from './components/SolutionDrawer';
+import { ShortcutsModal } from './components/ShortcutsModal';
+import { isTextEntryElement } from './utils/keyboard';
 
 const INITIAL_FILTERS: PracticeFilters = {
   patternIds: [],
@@ -48,6 +50,20 @@ export function App() {
     () => dataset.problems[0]?.id ?? ''
   );
   const [drawerProblemId, setDrawerProblemId] = useState<string | null>(null);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+      if (e.key === '?' && !isTextEntryElement(e.target)) {
+        e.preventDefault();
+        if (drawerProblemId !== null) setDrawerProblemId(null);
+        setShortcutsOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [drawerProblemId]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
@@ -250,6 +266,7 @@ export function App() {
         onToggleTheme={() =>
           setSettings((s) => ({ ...s, theme: s.theme === 'dark' ? 'light' : 'dark' }))
         }
+        onOpenShortcuts={() => setShortcutsOpen(true)}
         score={overall.score}
         maxScoreAttempted={overall.maxScoreAttempted}
         attemptedCount={overall.attempted}
@@ -274,11 +291,13 @@ export function App() {
             onResetAttempt={handleResetAttempt}
             onToggleBookmark={handleToggleBookmark}
             onOpenDrawer={setDrawerProblemId}
+            shortcutsDisabled={drawerProblemId !== null || shortcutsOpen}
           />
         )}
 
         {mode === 'mock' && (
           <MockView
+            unitId={activeUnitId}
             patterns={dataset.patterns}
             problems={dataset.problems}
             negativeMarking={settings.negativeMarking}
@@ -286,6 +305,7 @@ export function App() {
             onSaveMockHistory={handleSaveMockHistory}
             onLogBatchMistakes={handleLogBatchMistakes}
             onOpenDrawer={setDrawerProblemId}
+            shortcutsDisabled={drawerProblemId !== null || shortcutsOpen}
           />
         )}
 
@@ -340,6 +360,8 @@ export function App() {
         onSaveMistake={handleSaveMistake}
         onDeleteMistake={handleDeleteMistake}
       />
+
+      <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>
   );
 }

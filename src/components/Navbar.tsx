@@ -3,6 +3,7 @@ import {
   BarChart3,
   BookOpenCheck,
   Compass,
+  Keyboard,
   Moon,
   NotebookPen,
   Sun,
@@ -20,6 +21,7 @@ interface NavbarProps {
   settings: TrainerSettings;
   onToggleNegativeMarking: () => void;
   onToggleTheme: () => void;
+  onOpenShortcuts: () => void;
   score: number;
   maxScoreAttempted: number;
   attemptedCount: number;
@@ -44,6 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   settings,
   onToggleNegativeMarking,
   onToggleTheme,
+  onOpenShortcuts,
   score,
   maxScoreAttempted,
   attemptedCount,
@@ -99,6 +102,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
             <span>Neg. Mark</span>
           </label>
+
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onOpenShortcuts}
+            aria-label="Keyboard shortcuts (?)"
+            title="Keyboard shortcuts (?)"
+          >
+            <Keyboard size={18} aria-hidden="true" />
+          </button>
 
           <button
             type="button"

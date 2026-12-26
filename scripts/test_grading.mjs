@@ -9,6 +9,7 @@ import {
   getWeakPatternQueue,
 } from '../src/utils/grading.ts';
 import { escapeCsvCell } from '../src/utils/export.ts';
+import { computeFullTestMeta, orderProblemsForMock } from '../src/utils/mockHelpers.ts';
 
 const dataset = JSON.parse(fs.readFileSync('src/data/problems.json', 'utf-8'));
 assert.equal(dataset.problems.length, 100, 'Should contain exactly 100 problems');
@@ -74,4 +75,23 @@ assert.ok(queue.some((q) => q.patternId === 'P14'), 'Syllabus gap P14 must enter
 assert.equal(escapeCsvCell('a, "b"\nc'), '"a, ""b""\nc"');
 assert.equal(escapeCsvCell('plain'), 'plain');
 
-console.log('ALL GRADING, QUEUE, NAT TOLERANCE & CSV TESTS PASSED!');
+// 6. Full-Length Test metadata & JAM section ordering
+const meta = computeFullTestMeta(dataset.problems);
+assert.equal(meta.totalQuestions, 100);
+assert.equal(meta.totalMarks, 179);
+assert.equal(meta.mcqCount, 47);
+assert.equal(meta.msqCount, 23);
+assert.equal(meta.natCount, 30);
+assert.equal(meta.rawTargetMin, 199);
+assert.equal(meta.recommendedMin, 200);
+assert.equal(meta.strictMin, 180);
+assert.equal(meta.extendedMin, 240);
+
+const sectioned = orderProblemsForMock(dataset.problems, 'jam-sections');
+assert.equal(sectioned.length, 100);
+assert.equal(new Set(sectioned.map((p) => p.id)).size, 100, 'No duplicate questions');
+assert.ok(sectioned.slice(0, 47).every((p) => p.format === 'MCQ'), 'Sec A must be MCQ');
+assert.ok(sectioned.slice(47, 70).every((p) => p.format === 'MSQ'), 'Sec B must be MSQ');
+assert.ok(sectioned.slice(70, 100).every((p) => p.format === 'NAT'), 'Sec C must be NAT');
+
+console.log('ALL GRADING, QUEUE, NAT TOLERANCE, FULL-MOCK & CSV TESTS PASSED!');
