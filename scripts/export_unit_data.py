@@ -277,8 +277,12 @@ def parse_option(opt_str: str):
         raise ValueError(f"Unparseable option: {opt_str}")
     return {"key": m.group(1), "text": m.group(2)}
 
+EXCLUDED_Q_NUMS = {17, 84}
+
 problems = []
 for q in ALL_Q:
+    if q["num"] in EXCLUDED_Q_NUMS:
+        continue
     pid = q["pattern"]
     pm = pat_map[pid]
     fmt = q["format"]
@@ -398,7 +402,7 @@ dataset = {
                 "area": "Cauchy in Incomplete Sets & Gap Traps",
                 "pyqCount": "4 total",
                 "riskReason": r"$(0,1)$, $\mathbb{Q}$, $n|x_{n+1}-x_n| \to 0$ vs $\sum |x_{n+1}-x_n| < \infty$",
-                "drilledIn": "P04 (Q17–Q22)",
+                "drilledIn": "P04 (Q18–Q22)",
                 "patternId": "P04",
             },
             {

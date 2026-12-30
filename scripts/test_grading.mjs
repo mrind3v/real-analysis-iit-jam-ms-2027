@@ -12,7 +12,8 @@ import { escapeCsvCell } from '../src/utils/export.ts';
 import { computeFullTestMeta, orderProblemsForMock } from '../src/utils/mockHelpers.ts';
 
 const dataset = JSON.parse(fs.readFileSync('src/data/problems.json', 'utf-8'));
-assert.equal(dataset.problems.length, 100, 'Should contain exactly 100 problems');
+assert.equal(dataset.problems.length, 98, 'Should contain exactly 98 problems');
+assert.ok(dataset.problems.every((p) => p.num !== 17 && p.num !== 84), 'Q17 and Q84 must be removed');
 assert.equal(dataset.patterns.length, 18, 'Should contain exactly 18 patterns');
 
 // 1. MCQ grading + negative marking (1-mark Core and 2-mark Exam-Standard)
@@ -77,21 +78,21 @@ assert.equal(escapeCsvCell('plain'), 'plain');
 
 // 6. Full-Length Test metadata & JAM section ordering
 const meta = computeFullTestMeta(dataset.problems);
-assert.equal(meta.totalQuestions, 100);
-assert.equal(meta.totalMarks, 179);
+assert.equal(meta.totalQuestions, 98);
+assert.equal(meta.totalMarks, 176);
 assert.equal(meta.mcqCount, 47);
-assert.equal(meta.msqCount, 23);
-assert.equal(meta.natCount, 30);
-assert.equal(meta.rawTargetMin, 199);
-assert.equal(meta.recommendedMin, 200);
+assert.equal(meta.msqCount, 22);
+assert.equal(meta.natCount, 29);
+assert.equal(meta.rawTargetMin, 195);
+assert.equal(meta.recommendedMin, 195);
 assert.equal(meta.strictMin, 180);
-assert.equal(meta.extendedMin, 240);
+assert.equal(meta.extendedMin, 230);
 
 const sectioned = orderProblemsForMock(dataset.problems, 'jam-sections');
-assert.equal(sectioned.length, 100);
-assert.equal(new Set(sectioned.map((p) => p.id)).size, 100, 'No duplicate questions');
+assert.equal(sectioned.length, 98);
+assert.equal(new Set(sectioned.map((p) => p.id)).size, 98, 'No duplicate questions');
 assert.ok(sectioned.slice(0, 47).every((p) => p.format === 'MCQ'), 'Sec A must be MCQ');
-assert.ok(sectioned.slice(47, 70).every((p) => p.format === 'MSQ'), 'Sec B must be MSQ');
-assert.ok(sectioned.slice(70, 100).every((p) => p.format === 'NAT'), 'Sec C must be NAT');
+assert.ok(sectioned.slice(47, 69).every((p) => p.format === 'MSQ'), 'Sec B must be MSQ');
+assert.ok(sectioned.slice(69, 98).every((p) => p.format === 'NAT'), 'Sec C must be NAT');
 
 console.log('ALL GRADING, QUEUE, NAT TOLERANCE, FULL-MOCK & CSV TESTS PASSED!');

@@ -56,7 +56,7 @@
         "area": "Cauchy in Incomplete Sets & Gap Traps",
         "pyqCount": "4 total",
         "riskReason": "$(0,1)$, $\\mathbb{Q}$, $n|x_{n+1}-x_n| \\to 0$ vs $\\sum |x_{n+1}-x_n| < \\infty$",
-        "drilledIn": "P04 (Q17–Q22)",
+        "drilledIn": "P04 (Q18–Q22)",
         "patternId": "P04"
       },
       {
@@ -1708,76 +1708,6 @@
         "**Strict vs weak inequality:** $u_n < v_n$ for all $n$ only guarantees $\\lim u_n \\le \\lim v_n$, never strict $<$ (test $0 < 1/n$).",
         "**Square/abs reversal:** $u_n^2 \\to 4$ does NOT force $u_n$ to converge (test $2(-1)^n$).",
         "**Misreading ratio limit as term limit:** $\\lim (b_{n+1}/b_n) = \\frac{1}{3} < 1$ implies $\\lim b_n = 0$, NOT $\\frac{1}{3}$."
-      ]
-    },
-    {
-      "id": "SS-Q017",
-      "num": 17,
-      "unitId": "sequence-and-series",
-      "patternId": "P04",
-      "sourceTag": "PYQ-Style",
-      "format": "MSQ",
-      "difficulty": "Trap-Heavy",
-      "isHybrid": true,
-      "targetTimeLabel": "2.5 min",
-      "targetTimeMin": 2.5,
-      "marks": 2,
-      "stem": "Which of the following statements about Cauchy sequences is/are TRUE?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Every Cauchy sequence in $\\mathbb{Q}$ converges to a point in $\\mathbb{Q}$."
-        },
-        {
-          "key": "B",
-          "text": "Every Cauchy sequence in $[0, 1]$ converges to a point in $[0, 1]$."
-        },
-        {
-          "key": "C",
-          "text": "Every Cauchy sequence in $(0, 1]$ converges to a point in $(0, 1]$."
-        },
-        {
-          "key": "D",
-          "text": "If $\\{x_n\\}$ is a sequence in $\\mathbb{R}$ such that $\\lim_{n\\to\\infty} n|x_{n+1} - x_n| = 0$, then $\\{x_n\\}$ is Cauchy."
-        }
-      ],
-      "answer": {
-        "msq": [
-          "B"
-        ]
-      },
-      "solution": "(A) FALSE: $\\mathbb{Q}$ is incomplete (e.g., $(1+1/n)^n \\in \\mathbb{Q} \\to e \\notin \\mathbb{Q}$). (B) TRUE: $\\mathbb{R}$ is complete and $[0,1]$ is closed, so limits stay in $[0,1]$. (C) FALSE: $x_n = 1/n \\in (0,1]$ is Cauchy, but its limit $0 \\notin (0,1]$. (D) FALSE: $x_n = \\sum_{k=2}^n \\frac{1}{k\\ln k}$ has $n|x_{n+1}-x_n| \\to 0$, yet $x_n \\to \\infty$. Answer: (B).",
-      "fastSteps": [
-        "**(A) FALSE:** $\\mathbb{Q}$ is incomplete (e.g., $(1+1/n)^n \\in \\mathbb{Q} \\to e \\notin \\mathbb{Q}$).",
-        "**(B) TRUE:** $\\mathbb{R}$ is complete and $[0,1]$ is closed, so limits stay in $[0,1]$.",
-        "**(C) FALSE:** $x_n = 1/n \\in (0,1]$ is Cauchy, but its limit $0 \\notin (0,1]$.",
-        "**(D) FALSE:** $x_n = \\sum_{k=2}^n \\frac{1}{k\\ln k}$ has $n|x_{n+1}-x_n| \\to 0$, yet $x_n \\to \\infty$. Answer: **(B)**."
-      ],
-      "standardSteps": [
-        "**Check (A):** Consider $x_n = \\left(1 + \\frac{1}{n}\\right)^n$ or $\\sum_{k=0}^n \\frac{1}{k!}$. Every term is rational, and it converges in $\\mathbb{R}$ (hence is Cauchy), yet its limit $e$ is irrational ($e \\notin \\mathbb{Q}$). **(FALSE)**",
-        "**Check (B):** Every Cauchy sequence in $[0,1]$ is Cauchy in $\\mathbb{R}$, so by completeness of $\\mathbb{R}$ it converges to some $L \\in \\mathbb{R}$. Because $0 \\le x_n \\le 1$ for all $n$, passing to the limit keeps $0 \\le L \\le 1$, so $L \\in [0,1]$. **(TRUE)**",
-        "**Check (C):** Take $x_n = \\frac{1}{n}$. Every term lies in $(0,1]$ and $\\{x_n\\}$ is Cauchy, but its unique limit $0$ lies outside $(0,1]$. **(FALSE)**",
-        "**Check (D):** Take $x_n = \\sum_{k=2}^n \\frac{1}{k\\ln k}$. Then $n|x_{n+1} - x_n| = \\frac{n}{(n+1)\\ln(n+1)} \\to 0$ as $n\\to\\infty$. However, by the integral test, $\\int_2^\\infty \\frac{dx}{x\\ln x} = \\infty$, so $x_n \\to \\infty$ (unbounded, hence NOT Cauchy). **(FALSE)**"
-      ],
-      "alternativeApproaches": [
-        {
-          "title": "Even simpler counterexample for (D): $x_n = \\ln n$",
-          "sketch": "For $x_n = \\ln n$, $n|\\ln(n+1) - \\ln n| = n\\ln(1+1/n) \\to 1$, not $0$ — so try $x_n = \\ln(\\ln n)$ instead: $n|\\ln\\ln(n+1) - \\ln\\ln n| \\approx \\frac{1}{\\ln n} \\to 0$, yet $x_n \\to \\infty$!"
-        }
-      ],
-      "commonMistake": "Believing $n|x_{n+1}-x_n| \\to 0$ implies Cauchy: Even gaps decaying slightly faster than $1/n$ can sum to $\\infty$ (via $\\frac{1}{k\\ln k}$). Confusing 'Cauchy in $S$' with 'convergent in $S$': A subset $S \\subset \\mathbb{R}$ is complete if and only if $S$ is closed in $\\mathbb{R}$.",
-      "commonMistakePoints": [
-        "**Believing $n|x_{n+1}-x_n| \\to 0$ implies Cauchy:** Even gaps decaying slightly faster than $1/n$ can sum to $\\infty$ (via $\\frac{1}{k\\ln k}$).",
-        "**Confusing 'Cauchy in $S$' with 'convergent in $S$':** A subset $S \\subset \\mathbb{R}$ is complete if and only if $S$ is closed in $\\mathbb{R}$."
-      ],
-      "spotItFast": "$|x_{n+2}-x_{n+1}| \\le c|x_{n+1}-x_n|$, $|x_m-x_n|$, or incomplete sets $(0,1), \\mathbb{Q}$.",
-      "patternShortcut": "Contractive $c < 1 \\Rightarrow$ Cauchy $\\iff$ conv in $\\mathbb{R}$; $\\sum |x_{n+1}-x_n| < \\infty \\Rightarrow$ Cauchy.",
-      "patternTrap": "Consecutive gap $\\to 0$ (or $n|x_{n+1}-x_n| \\to 0$) is NOT Cauchy; $c$ must be fixed and $<1$.",
-      "patternTraps": [
-        "**Consecutive gaps $\\to 0$ is NOT Cauchy:** Even $n|x_{n+1}-x_n| \\to 0$ fails on $x_n = \\sum_{k=2}^n \\frac{1}{k\\ln k}$ because the tail sum still diverges.",
-        "**Strict contraction without a fixed $c < 1$:** $|x_{n+2}-x_{n+1}| < |x_{n+1}-x_n|$ alone fails for the harmonic partial sums.",
-        "**Exponent off-by-one in contraction bound:** The gap $|x_{n+1}-x_n|$ carries factor $c^{n-1}$ (not $c^n$) relative to $|x_2 - x_1|$.",
-        "**$|x_n|$ Cauchy $\\not\\Rightarrow \\{x_n\\}$ Cauchy:** Counterexample $x_n = (-1)^n$."
       ]
     },
     {
@@ -6140,65 +6070,6 @@
       "commonMistakePoints": [
         "**Skipping monotonicity check on $\\frac{s_n}{n}$:** Since $s_n$ increases while $1/n$ decreases, you must actually verify (via derivative or splitting) that the product converges.",
         "**Confusing 'converges' with 'converges absolutely' in (D):** Option (D) claims *absolute* convergence, which fails."
-      ],
-      "spotItFast": "$(-1)^n$, $\\cos(n\\pi)$, $\\sin\\frac{(2n-1)\\pi}{2}$, or $\\ln\\!\\left(1 + \\frac{(-1)^n}{n^p}\\right)$.",
-      "patternShortcut": "Check abs conv first; then $b_n \\downarrow 0$; expand $\\ln(1+u) = u - \\frac{u^2}{2} + \\dots$.",
-      "patternTrap": "Applying AST without monotonicity of $b_n$; stopping $\\ln(1+\\frac{(-1)^n}{n^p})$ at 1st term ($p \\le \\frac{1}{2}$ diverges!).",
-      "patternTraps": [
-        "**Skipping monotonicity in Leibniz:** Alternating signs plus $|a_n| \\to 0$ is NOT enough — odd $1/n$ and even $-1/n^2$ diverges to $+\\infty$!",
-        "**Stopping $\\ln(1 + (-1)^n/n^p)$ at 1st order:** Missing $-\\frac{1}{2n^{2p}}$ wrongly predicts convergence at $p = \\frac{1}{2}$ (it actually diverges to $-\\infty$).",
-        "**Off-by-one in remainder bound:** $|S - S_N| \\le b_{N+1}$, NOT $b_N$ (for $\\frac{1}{n} \\le 0.05$, $N+1 = 20 \\implies N = 19$).",
-        "**Forgetting to check monotonicity of $\\frac{s_n}{n}$** when $s_n$ increases (like $1-2^{-n}$) while $1/n$ decreases."
-      ]
-    },
-    {
-      "id": "SS-Q084",
-      "num": 84,
-      "unitId": "sequence-and-series",
-      "patternId": "P15",
-      "sourceTag": "PYQ-Style",
-      "format": "NAT",
-      "difficulty": "Core",
-      "isHybrid": false,
-      "targetTimeLabel": "2 min",
-      "targetTimeMin": 2.0,
-      "marks": 1,
-      "stem": "The sum of the alternating series $S = \\sum_{n=1}^{\\infty} \\dfrac{(-1)^{n-1}}{n}$ is $\\ln 2$. Let $S_N$ be the $N$th partial sum. The **smallest** integer $N \\ge 1$ guaranteed by the alternating series remainder bound ($|S - S_N| \\le b_{N+1}$) to approximate $\\ln 2$ within error $0.05$ is equal to ______ (answer in integer).",
-      "options": [],
-      "answer": {
-        "nat": {
-          "value": 19,
-          "display": "19",
-          "min": 19,
-          "max": 19,
-          "roundingRule": "answer in integer",
-          "exactNote": "Exact integer ($19$)"
-        }
-      },
-      "solution": "Here $b_n = \\frac{1}{n}$ strictly decreases to $0$. Alternating series remainder bound: $|S - S_N| \\le b_{N+1} = \\dfrac{1}{N+1}$. Require $\\dfrac{1}{N+1} \\le 0.05 = \\dfrac{1}{20} \\iff N + 1 \\ge 20 \\iff N \\ge 19$. Smallest integer $N = \\mathbf{19}$.",
-      "fastSteps": [
-        "Here $b_n = \\frac{1}{n}$ strictly decreases to $0$.",
-        "Alternating series remainder bound: $|S - S_N| \\le b_{N+1} = \\dfrac{1}{N+1}$.",
-        "Require $\\dfrac{1}{N+1} \\le 0.05 = \\dfrac{1}{20} \\iff N + 1 \\ge 20 \\iff N \\ge 19$.",
-        "Smallest integer $N = \\mathbf{19}$."
-      ],
-      "standardSteps": [
-        "**Verify Leibniz hypotheses:** The series is $\\sum_{n=1}^\\infty (-1)^{n-1} b_n$ with $b_n = \\frac{1}{n} > 0$, strictly decreasing to $0$.",
-        "**Recall the alternating series error bound:** Because partial sums trap the true limit $S$ between $S_N$ and $S_{N+1}$, the truncation error $|S - S_N|$ is strictly less than (hence $\\le$) the magnitude of the **first omitted term** $b_{N+1}$.",
-        "**Solve the inequality:** $|S - S_N| \\le b_{N+1} = \\frac{1}{N+1} \\le 0.05$.",
-        "Take reciprocals (both sides positive): $N + 1 \\ge \\frac{1}{0.05} = 20 \\implies N \\ge 19$.",
-        "**Double-check boundary:** At $N = 19$, $b_{20} = \\frac{1}{20} = 0.05 \\le 0.05$ (works!). At $N = 18$, $b_{19} = \\frac{1}{19} \\approx 0.0526 > 0.05$ (fails!). Answer: **19**."
-      ],
-      "alternativeApproaches": [
-        {
-          "title": "Even/odd partial sum sandwich",
-          "sketch": "Since $S_{2m} < S < S_{2m+1}$ and $S_{2m+1} - S_{2m} = b_{2m+1}$, any partial sum $S_N$ differs from $S$ by less than the step to the next partial sum, $b_{N+1}$."
-        }
-      ],
-      "commonMistake": "Using $b_N \\le 0.05$ instead of $b_{N+1} \\le 0.05$: Off-by-one error yielding $20$ instead of $19$! Using strict inequality $<$ instead of $\\le$: Solving $\\frac{1}{N+1} < 0.05$ wrongly discards $N = 19$, where $\\frac{1}{20} = 0.05$ exactly satisfies the bound.",
-      "commonMistakePoints": [
-        "**Using $b_N \\le 0.05$ instead of $b_{N+1} \\le 0.05$:** Off-by-one error yielding $20$ instead of $19$!",
-        "**Using strict inequality $<$ instead of $\\le$:** Solving $\\frac{1}{N+1} < 0.05$ wrongly discards $N = 19$, where $\\frac{1}{20} = 0.05$ exactly satisfies the bound."
       ],
       "spotItFast": "$(-1)^n$, $\\cos(n\\pi)$, $\\sin\\frac{(2n-1)\\pi}{2}$, or $\\ln\\!\\left(1 + \\frac{(-1)^n}{n^p}\\right)$.",
       "patternShortcut": "Check abs conv first; then $b_n \\downarrow 0$; expand $\\ln(1+u) = u - \\frac{u^2}{2} + \\dots$.",
